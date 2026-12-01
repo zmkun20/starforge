@@ -19,7 +19,7 @@ Run `research_state.py init <project_dir>` for new workspaces (non-destructive).
 │   ├── EXPERIMENT_PLAN.md     # Claim Map -> Experiment Blocks -> Milestones (M0..M3)
 │   ├── EXPERIMENT_INDEX.md    # Compact comparable table of all runs (derived index)
 │   ├── FINDINGS.md            # Chronological insights, negative results, postmortems, decisions
-│   ├── REVIEWS.md             # Carbon-Astra battles, Hydrogen-Sol reviews, Astra audits
+│   ├── REVIEWS.md             # 4-Thinker battles, Sol-Neon code reviews, Astra audits
 │   └── state.json             # Resumable phase state machine (`done` vs `accepted`)
 ├── src/ (or existing code)
 ├── scripts/                   # Clean, parameterized launch/eval/utility scripts
@@ -38,7 +38,8 @@ One of `Neon`'s highest-leverage jobs is writing **tailored prompts** that play 
 | :--- | :--- |
 | **`Carbon` (Gemini High)** | Encourage bold reframings, minimal-vs-frontier leaps, and conceptual elegance — **plus** require an explicit falsification test and complexity cap so ideas stay grounded. |
 | **`Astra` (GPT-6.2-Astra)** | Demand concrete `file:line` evidence, calibrated verdict limits, and **steelman-before-attack** on `Carbon`'s best ideas so skepticism stays constructive rather than reflexively defensive. |
-| **`Hydrogen` (Gemini High)** | Provide clear architectural boundaries, clean interface contracts, and ask for holistic design/bug critique when cross-reviewing `Sol`'s diff. |
+| **`Neon High` (Gemini Reviewer)** | Provide clear architectural boundaries, clean interface contracts, and ask for holistic design/bug critique when cross-reviewing `Sol`'s diff. |
+| **`Hydrogen Low` (AGY Watcher)** | Use for lightweight Antigravity-side polling, log checks, and status verification (replaces retired `3.8 Flash`). |
 | **`Sol` (GPT-6.2-Sol)** | Write dense, unambiguous engineering briefs: **Goal, Exact Files/Scope, Conda/Env, Constraints (do not touch X), Exact Acceptance Command** — plus `--context-file` paths to local truth. |
 | **`Terra` (GPT-6.1-terra)** | Give exact launch commands, GPU/VRAM/NaN watch thresholds, expected output JSON paths, and explicit failure-stop rules so runs never hang silently. |
 
@@ -68,7 +69,8 @@ Every model reads local disk truth rather than stale chat paraphrases:
 | :--- | :--- |
 | **`Carbon`** (`swarm`) | `RESEARCH_STATE.md`, `research/LITERATURE.md`, `research/IDEAS.md`, `research/PROPOSAL.md` |
 | **`Astra`** (`think`) | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md` (or `LITERATURE.md`) |
-| **`Hydrogen`** (`swarm`) | `RESEARCH_STATE.md`, `research/PROPOSAL.md`, `research/ASSUMPTIONS.md`, target `src/` or `git diff` |
+| **`Neon High`** (`swarm` / main) | `RESEARCH_STATE.md`, `research/PROPOSAL.md`, `research/ASSUMPTIONS.md`, target `src/` or `git diff` |
+| **`Hydrogen Low`** (`swarm` watcher) | `RESEARCH_STATE.md`, target log/metric paths |
 | **`Sol`** (`code`) | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md --context-file research/ASSUMPTIONS.md` |
 | **`Terra`** (`exec`) | `--context-file RESEARCH_STATE.md --context-file research/EXPERIMENT_PLAN.md --context-file research/EXPERIMENT_INDEX.md` |
 | **`Astra` Cold Audit** (`audit`) | **Raw paths ONLY** via `--file` (eval scripts, raw metrics JSONs, configs, `EXPERIMENT_INDEX.md`) — **ZERO executor spin** |
@@ -81,7 +83,7 @@ Every model reads local disk truth rather than stale chat paraphrases:
 - **Timely Git Milestones**: Commit cleanly at every verified boundary using `research_state.py checkpoint`:
   - `research(init): bootstrap workspace, problem anchor, and gitignore`
   - `research(plan): record Carbon-Astra proposal, assumptions, and experiment plan`
-  - `feat(spine): F0 runnable skeleton verified` / `feat(<mod>): Fi verified after Hydrogen-Sol review`
+  - `feat(spine): F0 runnable skeleton verified` / `feat(<mod>): Fi verified after Sol-Neon review`
   - `fix(<mod>): <concise root cause>`
   - `exp(<run_id>): log verified metrics, evidence check, and findings`
   - `review(round-N): address cross-family audit findings`

@@ -8,10 +8,10 @@ A compact, self-contained, zero-dependency Antigravity plugin & skill (`starforg
 
 | Role | Model(s) | Effort | Superpower |
 | :--- | :--- | :--- | :--- |
-| **Conductor, Chronicler & Prompt Architect** | **Gemini `Neon`** | `High` (main chat) | Orchestration, prompt crafting, moderating debates, Markdown docs, diff sign-off, Git checkpoints |
-| **Thinking Arena (Battle)** | **Gemini `Carbon`** × **GPT `Astra`** (`gpt-6.2-astra`) | `High` → `Ultra` | `Carbon` pushes bold/fancy ideas; `Astra` enforces rigor, novelty limits, and cold integrity audits |
-| **Coding Forge (Mutual Review)** | **Gemini `Hydrogen`** × **GPT `Sol`** (`gpt-6.2-sol`) | `High` → `Ultra` | Dual-family implementation, debugging, and mandatory cross-family diff/bug review |
-| **Watchtower** | **GPT `Terra`** (`gpt-6.1-terra`) | Dynamic `Low`/`Med`/`High`+ | Supervising training/eval runs, GPU/VRAM/NaN checks, raw metric collection |
+| **Conductor, Chronicler & Prompt Architect** | **Gemini `Neon`** | `High` (main chat) | Orchestration, prompt crafting, moderating 4-thinker debates, Markdown docs, diff sign-off, Git checkpoints, readable digests |
+| **Thinking Arena (4-Thinker Council)** | **`Neon-XHigh`** × **`Carbon`** × **`Opus 5.5`** × **`Astra`** (`gpt-6.2-astra`) | `High` → `Ultra` | 3-round all-vs-all ideation & periodic result reviews (`Opus 5.5` & `Neon-XHigh` strictly for ideation/reviews; `Astra` `xhigh`→`ultra` + cold audits) |
+| **Coding Forge (Mutual Review)** | **GPT `Sol`** (`gpt-6.2-sol`) × **Gemini `Neon`** (`gemini-4-neon-high`) | `High` → `Ultra` | `Sol` Fast primary coding/debugging + **`Neon High`** Gemini-side cross-family code & diff review |
+| **Watchtower & Light Supervision** | **GPT `Terra`** (`gpt-6.1-terra`) + **Gemini `Hydrogen`** (`gemini-4-hydrogen-low`) | Dynamic `Low`/`Med`/`High`+ | `Terra` supervises training/eval runs, GPU/VRAM/NaN checks, raw metric collection; `Hydrogen Low` handles lightweight AGY-side watching |
 
 ## Layout
 
