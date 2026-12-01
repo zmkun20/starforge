@@ -1,0 +1,12 @@
+{
+  "name": "starforge",
+  "displayName": "StarForge",
+  "version": "2.1.0",
+  "description": "Six-model dual-family research & engineering forge uniting Gemini (Neon conductor/chronicler, Carbon thinker, Hydrogen coder) with Codex/GPT (Astra thinker/auditor, Sol coder/debugger, Terra runtime supervisor) for creative-vs-rigorous battles, mutual code review, Markdown shared memory, and safe Git checkpoints.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "用 StarForge 让 Carbon 和 Astra 对撞这个研究想法，定案后交给 Hydrogen 和 Sol 实现互审",
+    "把当前模块的编码与 Debug 交给 Sol 和 Hydrogen 双核互查，Terra 盯着跑通测试并记入 Markdown",
+    "读 RESEARCH_STATE.md 接续进度，让 Neon 整理实验结论、优化下一轮 Prompt 并安全提交 Git"
+  ]
+}

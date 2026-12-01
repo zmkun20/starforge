@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="gem" x1="16" y1="24" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="gpt" x1="112" y1="24" x2="32" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <!-- Dual intersecting orbits: Gemini Elements x GPT Cosmos -->
+  <ellipse cx="64" cy="64" rx="46" ry="22" transform="rotate(-32 64 64)" stroke="url(#gem)" stroke-width="6.5"/>
+  <ellipse cx="64" cy="64" rx="46" ry="22" transform="rotate(32 64 64)" stroke="url(#gpt)" stroke-width="6.5"/>
+  <!-- Fusion core star -->
+  <path d="M64 36L70.5 57.5L92 64L70.5 70.5L64 92L57.5 70.5L36 64L57.5 57.5L64 36Z" fill="url(#gem)"/>
+  <circle cx="64" cy="64" r="7" fill="#FEF3C7"/>
+</svg>

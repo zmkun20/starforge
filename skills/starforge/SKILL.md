@@ -1,0 +1,168 @@
+---
+name: starforge
+description: >-
+  StarForge — unified tri-family research & engineering system fusing Gemini
+  (Neon High as global conductor, Markdown chronicler & readable digest author;
+  Neon-XHigh & Carbon High as thinkers; Hydrogen High as selective reviewer;
+  Flash-Low as cheap AGY watcher), Claude Opus 5.5 (claude-opus-5-5-high,
+  exclusively for ideation & plan locking), and Codex/GPT Fast (gpt-6.2-astra
+  xhigh-ultra as rigorous thinker/auditor; gpt-6.2-sol priority Fast as primary
+  coder/debugger/reviewer; gpt-6.1-terra dynamic as runtime supervisor) with
+  ARIS long-horizon scientific rigor (verified survey, 4-thinker battles,
+  Spine-First + Assumption Ledger, cross-family review, claim-driven
+  experiments, cold integrity audits, disk-first Markdown memory, and safe Git
+  checkpoints). Use for any substantive research exploration, idea
+  implementation, experiment campaign, debugging, architectural debate, or
+  multi-agent collaboration.
+---
+
+# StarForge — Dual-Family Research & Engineering OS
+
+**Elements (`Neon` · `Carbon` · `Hydrogen`) × Cosmos (`Astra` · `Sol` · `Terra`)**
+
+StarForge pairs Gemini's creative breadth, taste, and human-friendly communication with GPT/Codex's surgical rigor and autonomous execution — turning raw ideas into verified code, honest experiments, clean Git history, and crisp **Markdown** records (no unsolicited LaTeX papers, PDFs, or publication artwork).
+
+## Scripts & On-Demand Reference Modules
+
+Skill root (global install): `~/.gemini/config/plugins/codex-collab/skills/starforge/`
+
+- **Codex Bridge**: [scripts/codex_node.py](./scripts/codex_node.py) — Drives `Astra` (`think`), `Sol` (`code`), `Terra` (`exec`), and cold read-only `audit` with adaptive effort up to `ultra`, named session reuse, and `--context-file` disk-first handoff.
+- **State, Evidence & Safe Git**: [scripts/research_state.py](./scripts/research_state.py) — Non-destructive workspace `init`, resumable `done` vs `accepted` phase state, zero-LLM `check-evidence`, and binary/size-guarded Git `checkpoint`.
+- **Verified Literature Fetcher**: [scripts/lit_fetch.py](./scripts/lit_fetch.py) — Live arXiv / OpenAlex / Semantic Scholar search & paper verification (fall back to `search_web` if external API TLS is blocked).
+
+**Load ONLY the reference module(s) needed for the active stage**:
+1. [references/01-ideation-and-battle.md](./references/01-ideation-and-battle.md) — Verified literature survey, **Carbon × Astra Thinking Battle Protocol**, calibrated novelty check, Problem Anchor & Neon synthesis.
+2. [references/02-coding-forge-and-experiments.md](./references/02-coding-forge-and-experiments.md) — **Hydrogen × Sol Dual-Coding & Mutual Review Protocol**, Spine-First + Assumption Ledger, Claim-Driven Experiment Plan, Sanity Auto-Debug (2 patches + 2 reimplements), **Terra** supervised execution.
+3. [references/03-review-audit-and-gates.md](./references/03-review-audit-and-gates.md) — Fan-Out vs Jury separation, multi-round review loop (`medium`/`hard`/`nightmare`), Cold Experiment Integrity Audit (A–F), deterministic evidence pre-check + Result-to-Claim gate, Ablation Planner.
+4. [references/04-workspace-git-and-memory.md](./references/04-workspace-git-and-memory.md) — **Neon Chronicler Protocol** (`RESEARCH_STATE.md` + `research/*.md`), comparable `EXPERIMENT_INDEX.md`, local file hygiene, prompt-craft patterns, and safe Git checkpointing.
+
+---
+
+## 1. How StarForge Spawns All Models (Tri-Family + Quota-Optimal Routing)
+
+### A. Antigravity Native Swarm Models (Gemini + Claude Opus 5.5)
+- **`Neon` (`High`) — Main Conversation Coordinator**:
+  - Stays in the main session. Owns user communication, readable Chinese reporting & HTML daily/weekly digests, task framing, **prompt optimization / Task Brief writing**, moderating 4-thinker battles, maintaining `RESEARCH_STATE.md` + `research/*.md`, verifying final diffs, and running Git checkpoints.
+- **`Neon-XHigh` (`gemini-4-neon-xhigh`) + `Carbon` (`gemini-4-carbon-high`) + `Opus` (`claude-opus-5-5-high`) — Thinking Arena Specialists**:
+  - Spawned via native `swarm` (`workspace:"inherit"`) **strictly for idea exploration, architectural trade-off debates, and plan locking** alongside **`Astra` (`gpt-6.2-astra`, strictly `xhigh`→`ultra`!)**:
+    - `neon-xhigh` (`gemini-4-neon-xhigh`): systematic architectural depth & clean synthesis (complements `Carbon`'s divergent exploration).
+    - `carbon` (`gemini-4-carbon-high`): bold, creative, divergent mechanisms.
+    - `opus` (`claude-opus-5-5-high`): Anthropic frontier theoretical/structural critique — dedicated **exclusively** to ideation & plan locking (never routine coding/monitoring).
+- **`Hydrogen` (`gemini-4-hydrogen-high`) & Cheap Watcher (`gemini-3.8-flash-low`) — Coding/Watchtower Support**:
+  - **Quota-aware rule**: Because GPT/Codex (`Sol`/`Terra` in Fast priority tier) has abundant quota and high speed, prefer **`Sol`** as primary coder/debugger/reviewer and **`Terra`** as primary execution supervisor. Use **`Hydrogen`** selectively for cross-family diff reviews or parallel coding bursts, and if lightweight supervision is needed inside Antigravity, pin **`gemini-3.8-flash-low`** (cheapest model).
+  - **Explicit authorization**: When running a **Neon-XHigh × Carbon × Opus × Astra (`xhigh`+) Thinking Battle** or **Sol × Hydrogen Cross-Review**, **explicitly use Antigravity's native `swarm` tool** to pin exact model IDs:
+    1. First call `swarm{action:"models", all:true}` to inspect exact available model names and live quota (`gemini-4-neon-xhigh`, `gemini-4-carbon-high`, `claude-opus-5-5-high`, `gemini-4-hydrogen-high`, `gemini-3.8-flash-low`).
+    2. Name the session once: `swarm{action:"title", title:"StarForge: <short goal>"}`.
+    3. Spawn ONLY the worker(s) needed for the current phase:
+       - **Neon-XHigh (Thinker — Ideation & Plan Locking ONLY)**:
+         ```text
+         swarm{action:"add", name:"neon-xhigh", model:"gemini-4-neon-xhigh", workspace:"inherit", brief:"..."}
+         ```
+       - **Opus (Thinker — Ideation & Plan Locking ONLY)**:
+         ```text
+         swarm{action:"add", name:"opus", model:"claude-opus-5-5-high", workspace:"inherit", brief:"..."}
+         ```
+       - **Carbon (Thinker)**:
+         ```text
+         swarm{action:"add", name:"carbon", model:"gemini-4-carbon-high", workspace:"inherit", brief:"..."}
+         ```
+       - **Hydrogen (Secondary Coder / Cross-Reviewer)**:
+         ```text
+         swarm{action:"add", name:"hydrogen", model:"gemini-4-hydrogen-high", workspace:"inherit|share", brief:"..."}
+         ```
+       - **Cheap AGY Watcher (Lightweight Supervision if needed inside AGY)**:
+         ```text
+         swarm{action:"add", name:"watcher", model:"gemini-3.8-flash-low", workspace:"inherit", brief:"..."}
+         ```
+    4. Remember `swarm` board rules:
+       - `post_message`, `read_board`, and `swarm_wait` become available on the turn *after* the first `swarm add` — so put the full first assignment (pointing to local `RESEARCH_STATE.md` / `research/*.md`) in `brief`, launch the Codex counterpart (`Astra` or `Sol`) in parallel on the same turn, and instruct workers to reply `@coordinator [done] ...`.
+       - Keep spawned workers alive (`waiting` costs zero tokens!) across multi-round battles or code-fix loops rather than killing and re-adding. Only `kill` when the entire project milestone ends (and land any `workspace:"share"` commits first!).
+       - If a worker hits quota exhaustion, switch via `swarm{action:"model", name, model}` and inform the user.
+       - On small/quick tasks where spinning up a full swarm is overkill, `Neon` handles the Gemini side directly (or uses lightweight `invoke_subagent`) without forcing swarm overhead.
+
+### B. GPT / Codex Family (Local Codex CLI via `codex_node.py`)
+Every Codex node runs via `scripts/codex_node.py` with full local permissions (`--dangerously-bypass-approvals-and-sandbox`), EXCEPT cold audits which use `audit` (`--sandbox read-only`):
+
+| Role (`--role`) | Model (`env` override) | Baseline Effort | Escalation Policy (up to `ultra`) |
+| :--- | :--- | :--- | :--- |
+| **`Astra`** (`think`) | `gpt-6.2-astra` (`CODEX_COLLAB_MODEL_THINK`) | `high` | `xhigh`: Carbon↔Astra battle, novelty check, ablation design, standard review.<br>`max`/`ultra`: `nightmare` cold review, Experiment Integrity Audit (A–F), Result-to-Claim gate, stubborn root causes. |
+| **`Sol`** (`code`) | `gpt-6.2-sol` (`CODEX_COLLAB_MODEL_CODE`) | `high` | `xhigh`: multi-file refactors, cross-reviewing complex Hydrogen code, subtle bugs.<br>`max`/`ultra`: stubborn bugs on Retry 2+, high-risk rewrites. |
+| **`Terra`** (`exec`) | `gpt-6.1-terra` (`CODEX_COLLAB_MODEL_EXEC`) | `medium` | `low`: quick checks, status, metric extraction.<br>`medium`: sanity runs, test suites, single-run monitoring.<br>`high`+: multi-seed queues, OOM/NaN recovery loops. |
+
+---
+
+## 2. Entry Router: Start Every Substantive Session Here
+
+### Step 0: Cold-Start Recovery (Neon First!)
+1. Check for `RESEARCH_STATE.md`, `research/state.json`, or legacy `refine-logs/` in the workspace.
+   - If found: read `RESEARCH_STATE.md` + `research_state.py phase-status` first; resume forward instead of restarting.
+   - If starting fresh: run `research_state.py init <project_dir>` (non-destructive) to scaffold Markdown memory + safe `.gitignore`.
+2. Check `git status -sb` so you respect any existing uncommitted work.
+
+### Step 1: Pick the Track & Active Model Pairing
+
+| User Request Shape | Track & Active Pairing | Load Reference(s) |
+| :--- | :--- | :--- |
+| **"Explore direction / find ideas / design method / check novelty"** | **Track A — 4-Thinker Multi-Round Thinking Arena**: `Neon` grounds & frames → **Default 3-Round All-vs-All Battle** (`Neon-XHigh` × `Carbon` × `Opus 5.5` × `Astra xhigh+`: R1 independent → R2 each critiques the other 3 & revises own plan → R3 final convergence; more rounds if needed) → `Astra` novelty check → `Neon` writes `PROPOSAL.md` + `EXPERIMENT_PLAN.md` + Git checkpoint | `01-ideation-and-battle.md`, `04-workspace-git-and-memory.md` |
+| **"Implement idea / build feature / refactor / debug"** | **Track B — Coding Forge (GPT-Sol Primary)**: `Neon` freezes `ASSUMPTIONS.md` & optimizes Task Brief → **`Sol` (Fast priority) primary coding/debug** + selective `Hydrogen` cross-family review (Spine `F0` → rungs `F1..Fn`) → `Astra (xhigh+)` cold Silent-Assumption Sweep → `Neon` verifies & checkpoints Git | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
+| **"Run experiments / monitor GPU / complete ablations / verify claims"** | **Track C — Watchtower, Periodic 4-Expert Reviews & Evidence Gate**: **`Terra`** supervises sanity + full runs (`Sol` auto-debug if crashed) → **Periodic 4-Expert Result Review** (every major batch/milestone & at least every 24–48h: all 4 thinkers inspect raw curves/metrics & steer priorities/stop-losses) → `check-evidence` pre-check → **`Astra`** cold Experiment Integrity Audit (`ultra`, `read-only`) + Result-to-Claim → **`Neon`** updates `EXPERIMENT_INDEX.md` / `FINDINGS.md` + Git checkpoint | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
+| **"Audit / iteratively polish an existing codebase or research repo"** | **Track D — Multi-Round Review Loop**: `Astra` (`hard`/`nightmare`) + `Hydrogen` review → `Sol`/`Hydrogen` fix → `Terra` verifies → `Neon` logs `REVIEWS.md` & checkpoints Git | `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
+| **"Resume / review history / craft better prompts / avoid repeating ideas"** | **Track E — Neon Synthesis & Prompt Craft**: `Neon` reads `RESEARCH_STATE.md` + `EXPERIMENT_INDEX.md` + `FINDINGS.md`, compares competing hypotheses with counter-evidence, refines prompts/briefs, and queues the next approved step | `04-workspace-git-and-memory.md` |
+
+---
+
+## 3. Quick Command Reference
+
+```bash
+CODEX_NODE=~/.gemini/config/plugins/codex-collab/skills/starforge/scripts/codex_node.py
+STATE_TOOL=~/.gemini/config/plugins/codex-collab/skills/starforge/scripts/research_state.py
+LIT_TOOL=~/.gemini/config/plugins/codex-collab/skills/starforge/scripts/lit_fetch.py
+
+# Workspace bootstrap & resumable phases
+python3 "$STATE_TOOL" init /path/to/project --title "Project" --problem "Bottleneck"
+python3 "$STATE_TOOL" phase-start /path/to/project run_01 --phases "survey,battle,implement,experiment,audit"
+python3 "$STATE_TOOL" phase-status /path/to/project
+
+# Verified literature lookup
+python3 "$LIT_TOOL" arxiv "query" --limit 8
+python3 "$LIT_TOOL" verify --arxiv 2406.04329
+
+# Astra (think) — debate / critique (reuse same thread via --name + resume)
+python3 "$CODEX_NODE" run --role think --effort xhigh --name battle-01 \
+  --cwd /path/to/project --context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md <<'EOF'
+...
+EOF
+
+# Sol (code) — implement / debug / cross-review Hydrogen's code
+python3 "$CODEX_NODE" run --role code --effort high --name forge-f1 \
+  --cwd /path/to/project --context-file RESEARCH_STATE.md --context-file research/ASSUMPTIONS.md <<'EOF'
+...
+EOF
+
+# Terra (exec) — supervised training / eval / monitoring
+python3 "$CODEX_NODE" run --role exec --effort medium --name watch-m1 \
+  --cwd /path/to/project --context-file RESEARCH_STATE.md --context-file research/EXPERIMENT_PLAN.md <<'EOF'
+...
+EOF
+
+# Astra cold read-only audit (paths only, no executor summary)
+python3 "$CODEX_NODE" audit --effort ultra --cwd /path/to/project \
+  --file scripts/eval.py --file outputs/metrics.json --file research/EXPERIMENT_INDEX.md <<'EOF'
+Run Experiment Integrity Audit A-F. Report PASS/WARN/FAIL with file:line evidence.
+EOF
+
+# Deterministic evidence pre-check + acceptance + safe Git checkpoint
+python3 "$STATE_TOOL" check-evidence /path/to/project --claims research/claims_check.json
+python3 "$STATE_TOOL" phase-accept /path/to/project run_01 audit --verdict-id "codex:..." --reviewer "gpt-6.2-astra"
+python3 "$STATE_TOOL" checkpoint /path/to/project -m "exp(R003): log verified baseline results"
+```
+
+---
+
+## 4. Non-Negotiable End-of-Milestone Hygiene (Neon's Sign-Off)
+
+Before handing back to the user at any milestone:
+1. **Verify directly**: Inspect `git diff`, test outputs, and raw metric files yourself.
+2. **Persist clean Markdown**: Update `RESEARCH_STATE.md` and `research/*.md` (readable, structured, human-toned, exact raw paths & active thread aliases).
+3. **Checkpoint Git safely**: Commit verified changes via `research_state.py checkpoint` (blocking accidental weights/binaries/`>5MB` dumps).
+4. **Stay Markdown-first**: Never generate unsolicited LaTeX papers, PDFs, or presentation graphics.
