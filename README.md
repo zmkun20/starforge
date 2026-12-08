@@ -1,17 +1,23 @@
-# StarForge — Dual-Family Research & Engineering Plugin
+# StarForge — Tri-Family Research & Engineering Plugin
 
-**Elements (`Neon` · `Carbon` · `Hydrogen`) × Cosmos (`Astra` · `Sol` · `Terra`)**
+**Gemini (`Neon` · `Carbon` · `Hydrogen`) × Claude (`Opus 5.5`) × GPT/Codex (`Astra` · `Sol` · `Terra`)**
 
-A compact, self-contained, zero-dependency Antigravity plugin & skill (`starforge`) uniting the full **Gemini family** and **Codex/GPT family** with ARIS's long-horizon scientific discipline — all recorded in clean **Markdown** with safe Git checkpointing.
+A compact, self-contained, zero-dependency Antigravity plugin & skill (`starforge`) uniting **Gemini**, **Claude Opus 5.5**, and **Codex/GPT** with ARIS's long-horizon scientific discipline — all recorded in clean **Markdown** with safe Git checkpointing, executive-brief digests, and scheduled independent cold audits.
 
-## Six-Model Division of Labor
+## Tri-Family Division of Labor & Quota-Optimal Routing
 
-| Role | Model(s) | Effort | Superpower |
+| Role | Model(s) | Effort & Tier | Superpower |
 | :--- | :--- | :--- | :--- |
-| **Conductor, Chronicler & Prompt Architect** | **Gemini `Neon`** | `High` (main chat) | Orchestration, prompt crafting, moderating 4-thinker debates, Markdown docs, diff sign-off, Git checkpoints, readable digests |
-| **Thinking Arena (4-Thinker Council)** | **`Neon-XHigh`** × **`Carbon`** × **`Opus 5.5`** × **`Astra`** (`gpt-6.2-astra`) | `High` → `Ultra` | 3-round all-vs-all ideation & periodic result reviews (`Opus 5.5` & `Neon-XHigh` strictly for ideation/reviews; `Astra` `xhigh`→`ultra` + cold audits) |
-| **Coding Forge (Mutual Review)** | **GPT `Sol`** (`gpt-6.2-sol`) × **Gemini `Neon`** (`gemini-4-neon-high`) | `High` → `Ultra` | `Sol` Fast primary coding/debugging + **`Neon High`** Gemini-side cross-family code & diff review |
-| **Watchtower & Light Supervision** | **GPT `Terra`** (`gpt-6.1-terra`) + **Gemini `Hydrogen`** (`gemini-4-hydrogen-low`) | Dynamic `Low`/`Med`/`High`+ | `Terra` supervises training/eval runs, GPU/VRAM/NaN checks, raw metric collection; `Hydrogen Low` handles lightweight AGY-side watching |
+| **Conductor, Chronicler & Prompt Architect** | **Gemini `Neon`** | `High` (main chat) | Orchestration, prompt crafting, moderating 4-thinker debates, Markdown docs, diff sign-off, Git checkpoints, executive-brief digests |
+| **Thinking Arena (4-Thinker Tri-Family Council)** | **`Neon-XHigh`** × **`Carbon`** × **`Opus 5.5`** × **`Astra`** (`gpt-6.2-astra`) | `Opus`/`Carbon`/`Neon-XHigh` + `Astra` **non-fast** (`service_tier="default"`: **`ultra`** for 4-expert councils/battles; **`high`** for routine checks & scheduled cold audits) | 3-round all-vs-all ideation & twice-daily periodic result reviews (`09:00` / `20:00` before digests); `Astra (high, non-fast, read-only)` runs scheduled zero-context cold audits of Gemini-led tasks |
+| **Coding Forge (GPT-Sol Primary × Neon High Review)** | **GPT `Sol`** (`gpt-6.2-sol`) × **Gemini `Neon`** (`gemini-4-neon-high`) | `Sol` **`ultra` + Fast `priority`** × `Neon` `High` | `Sol` Fast primary coding/debugging/refactoring + mandatory **`Neon High`** Gemini-side cross-family diff & receipt verification |
+| **Watchtower & Light Supervision** | **GPT `Terra`** (`gpt-6.1-terra`) + **Gemini `Hydrogen`** (`gemini-4-hydrogen-low`) | Dynamic `Low`/`Med`/`High` | `Terra` supervises training/eval queues, GPU/VRAM/NaN checks, raw metric collection; `Hydrogen Low` handles lightweight AGY-side watching |
+
+## Key Updates (v2.2.0)
+
+- **Tri-Family Quota-Optimal Routing (`codex_node.py --service-tier`)**: Explicit `service_tier` support (`default` non-fast vs `priority` Fast vs `flex`) — `Astra` defaults to `high` + `default` (non-fast) and escalates to `ultra` + `default` for 4-expert councils/battles; `Sol` runs `ultra` + `priority` (Fast) followed by `Neon High` cross-family review; `Terra` runs Fast for supervision.
+- **Scheduled Zero-Context Cold Audit of Gemini-Led Tasks**: Built-in daily `Astra (high, non-fast, read-only)` audit verifying recent Git commits, reported metrics vs raw JSON receipts, cleanup hygiene, training resumes, and GPU quota compliance.
+- **Twice-Daily Council & Executive-Brief Digest Discipline**: Structured 4-expert result reviews before Morning/Evening reports, crisp plain-language subordinate-to-leader digests (3–5 verified headline figures, zero internal codenames, no bloated tables).
 
 ## Layout
 

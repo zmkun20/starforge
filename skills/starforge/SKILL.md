@@ -5,13 +5,13 @@ description: >-
   (Neon High as global conductor, Markdown chronicler, readable digest author &
   Gemini-side code reviewer; Neon-XHigh & Carbon High as thinkers; Hydrogen Low
   as lightweight AGY watcher), Claude Opus 5.5 (claude-opus-5-5-high,
-  exclusively for ideation, plan locking & periodic reviews), and Codex/GPT Fast
-  (gpt-6.2-astra xhigh-ultra as rigorous thinker/auditor; gpt-6.2-sol priority
-  Fast as primary coder/debugger/reviewer; gpt-6.1-terra dynamic as runtime
-  supervisor) with ARIS long-horizon scientific rigor (verified survey,
-  4-thinker 3-round battles, periodic reviews, Spine-First + Assumption Ledger,
-  cross-family review, claim-driven experiments, cold integrity audits,
-  disk-first Markdown memory, and safe Git checkpoints). Use for any substantive
+  exclusively for ideation, plan locking & twice-daily periodic reviews), and
+  Codex/GPT (gpt-6.2-astra ultra non-fast as rigorous thinker/auditor;
+  gpt-6.2-sol ultra + Fast priority as primary coder/debugger/reviewer;
+  gpt-6.1-terra Fast as runtime supervisor) with ARIS long-horizon scientific rigor
+  (verified survey, 4-thinker 3-round battles, twice-daily pre-digest reviews,
+  Spine-First + Assumption Ledger, cross-family review, claim-driven experiments,
+  cold integrity audits, disk-first Markdown memory, and safe Git checkpoints). Use for any substantive
   research exploration, idea implementation, experiment campaign, debugging,
   architectural debate, or multi-agent collaboration.
 ---
@@ -42,7 +42,7 @@ Skill root (global install): `~/.gemini/config/plugins/codex-collab/skills/starf
 
 ### A. Antigravity Native Swarm Models (Gemini + Claude Opus 5.5)
 - **`Neon` (`High`) — Main Conversation Coordinator**:
-  - Stays in the main session. Owns user communication, readable Chinese reporting & HTML daily/weekly digests, task framing, **prompt optimization / Task Brief writing**, moderating 4-thinker battles, maintaining `RESEARCH_STATE.md` + `research/*.md`, verifying final diffs, and running Git checkpoints.
+  - Stays in the main session. Owns user communication, readable Chinese reporting & HTML daily/weekly digests (**strictly in crisp "下属给领导汇报" executive-brief style**: conclusions first, natural plain Chinese, zero internal jargon/codenames, avoid dumping excessive numbers or bloated tables — keep only the 3–5 verified headline figures that matter for decisions while archiving full tables in Markdown/JSON, and ensure 100% accuracy on every reported number), task framing, **prompt optimization / Task Brief writing**, moderating 4-thinker battles, maintaining `RESEARCH_STATE.md` + `research/*.md`, verifying final diffs, and running Git checkpoints.
 - **`Neon-XHigh` (`gemini-4-neon-xhigh`) + `Carbon` (`gemini-4-carbon-high`) + `Opus` (`claude-opus-5-5-high`) — Thinking Arena Specialists**:
   - Spawned via native `swarm` (`workspace:"inherit"`) **strictly for idea exploration, architectural trade-off debates, and plan locking** alongside **`Astra` (`gpt-6.2-astra`, strictly `xhigh`→`ultra`!)**:
     - `neon-xhigh` (`gemini-4-neon-xhigh`): systematic architectural depth & clean synthesis (complements `Carbon`'s divergent exploration).
@@ -83,11 +83,11 @@ Skill root (global install): `~/.gemini/config/plugins/codex-collab/skills/starf
 ### B. GPT / Codex Family (Local Codex CLI via `codex_node.py`)
 Every Codex node runs via `scripts/codex_node.py` with full local permissions (`--dangerously-bypass-approvals-and-sandbox`), EXCEPT cold audits which use `audit` (`--sandbox read-only`):
 
-| Role (`--role`) | Model (`env` override) | Baseline Effort | Escalation Policy (up to `ultra`) |
+| Role (`--role`) | Model (`env` override) | Default Effort & Tier | Escalation / Override Policy |
 | :--- | :--- | :--- | :--- |
-| **`Astra`** (`think`) | `gpt-6.2-astra` (`CODEX_COLLAB_MODEL_THINK`) | `high` | `xhigh`: Carbon↔Astra battle, novelty check, ablation design, standard review.<br>`max`/`ultra`: `nightmare` cold review, Experiment Integrity Audit (A–F), Result-to-Claim gate, stubborn root causes. |
-| **`Sol`** (`code`) | `gpt-6.2-sol` (`CODEX_COLLAB_MODEL_CODE`) | `high` | `xhigh`: multi-file refactors, cross-reviewing complex Gemini code, subtle bugs.<br>`max`/`ultra`: stubborn bugs on Retry 2+, high-risk rewrites. |
-| **`Terra`** (`exec`) | `gpt-6.1-terra` (`CODEX_COLLAB_MODEL_EXEC`) | `medium` | `low`: quick checks, status, metric extraction.<br>`medium`: sanity runs, test suites, single-run monitoring.<br>`high`+: multi-seed queues, OOM/NaN recovery loops. |
+| **`Astra`** (`think` / `audit`) | `gpt-6.2-astra` (`CODEX_COLLAB_MODEL_THINK`) | **Non-fast `service_tier="default"`**: **`high`** for routine checks & `audit`; **`ultra`** for 4-expert councils & major battles | **Routine checks & scheduled Gemini cold-audits (`audit` subcommand)**: `high`, non-fast (`service_tier="default"`, `--sandbox read-only`) to conserve quota.<br>**4-Expert Council reviews (`09:00` & `20:00 BJT`) & major multi-round battles (`think`)**: `ultra`, non-fast (`service_tier="default"`). |
+| **`Sol`** (`code`) | `gpt-6.2-sol` (`CODEX_COLLAB_MODEL_CODE`) | **`ultra`**, **Fast `priority`** (`service_tier="priority"`) | Default `ultra` + Fast `priority` for all implementation, refactoring, debugging, profiling, and code review (abundant GPT quota + fastest turnaround). Can drop to `high`/`xhigh` only for trivial edits. |
+| **`Terra`** (`exec`) | `gpt-6.1-terra` (`CODEX_COLLAB_MODEL_EXEC`) | `medium`, **Fast `priority`** (`service_tier="priority"`) | `low`: quick checks, status, metric extraction.<br>`medium`: sanity runs, test suites, single-run monitoring.<br>`high`+: multi-seed queues, OOM/NaN recovery loops. |
 
 ---
 
@@ -105,7 +105,7 @@ Every Codex node runs via `scripts/codex_node.py` with full local permissions (`
 | :--- | :--- | :--- |
 | **"Explore direction / find ideas / design method / check novelty"** | **Track A — 4-Thinker Multi-Round Thinking Arena**: `Neon` grounds & frames → **Default 3-Round All-vs-All Battle** (`Neon-XHigh` × `Carbon` × `Opus 5.5` × `Astra xhigh+`: R1 independent → R2 each critiques the other 3 & revises own plan → R3 final convergence; more rounds if needed) → `Astra` novelty check → `Neon` writes `PROPOSAL.md` + `EXPERIMENT_PLAN.md` + Git checkpoint | `01-ideation-and-battle.md`, `04-workspace-git-and-memory.md` |
 | **"Implement idea / build feature / refactor / debug"** | **Track B — Coding Forge (GPT-Sol Primary × Neon-High Review)**: `Neon` freezes `ASSUMPTIONS.md` & optimizes Task Brief → **`Sol` (Fast priority) primary coding/debug** + **`Neon` (`High`, `gemini-4-neon-high`)** cross-family code review (Spine `F0` → rungs `F1..Fn`) → `Astra (xhigh+)` cold Silent-Assumption Sweep → `Neon` verifies & checkpoints Git | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
-| **"Run experiments / monitor GPU / complete ablations / verify claims"** | **Track C — Watchtower, Periodic 4-Expert Reviews & Evidence Gate**: **`Terra`** (and **`Hydrogen-Low`** when watching inside AGY) supervises sanity + full runs (`Sol` auto-debug if crashed) → **Periodic 4-Expert Result Review** (every major batch/milestone & at least every 24–48h: all 4 thinkers inspect raw curves/metrics & steer priorities/stop-losses) → `check-evidence` pre-check → **`Astra`** cold Experiment Integrity Audit (`ultra`, `read-only`) + Result-to-Claim → **`Neon`** updates `EXPERIMENT_INDEX.md` / `FINDINGS.md` + Git checkpoint | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
+| **"Run experiments / monitor GPU / complete ablations / verify claims"** | **Track C — Watchtower, Periodic Gemini Cold-Audit, Twice-Daily 4-Expert Reviews & Evidence Gate**: **`Terra`** (and **`Hydrogen-Low`** when watching inside AGY) supervises sanity + full runs (`Sol ultra fast` auto-debug if crashed, verified by `Neon High`) → **Scheduled Daily Zero-Context Cold Audit of Gemini-Led Tasks** (`19:30 BJT`: `Astra high`, non-fast, `read-only` verifies recent Gemini commits, raw JSON numbers, cleanups/deletions, and resumes) → **Twice-Daily Periodic 4-Expert Result Reviews** (before both Morning `09:00` and Evening `20:00 BJT` reports + every major milestone: `Neon-XHigh × Carbon × Opus 5.5 × Astra ultra non-fast` inspect raw curves/metrics & steer priorities/stop-losses) → `check-evidence` pre-check → **`Astra`** cold Experiment Integrity Audit (`high` routine / `ultra` submission, non-fast, `read-only`) + Result-to-Claim → **`Neon`** updates `EXPERIMENT_INDEX.md` / `FINDINGS.md` + Git checkpoint | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
 | **"Audit / iteratively polish an existing codebase or research repo"** | **Track D — Multi-Round Review Loop**: `Astra` (`hard`/`nightmare`) + `Neon-High` review → `Sol` fix → `Neon-High` cross-check → `Terra` verifies → `Neon` logs `REVIEWS.md` & checkpoints Git | `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
 | **"Resume / review history / craft better prompts / avoid repeating ideas"** | **Track E — Neon Synthesis & Prompt Craft**: `Neon` reads `RESEARCH_STATE.md` + `EXPERIMENT_INDEX.md` + `FINDINGS.md`, compares competing hypotheses with counter-evidence, refines prompts/briefs, and queues the next approved step | `04-workspace-git-and-memory.md` |
 
@@ -127,14 +127,14 @@ python3 "$STATE_TOOL" phase-status /path/to/project
 python3 "$LIT_TOOL" arxiv "query" --limit 8
 python3 "$LIT_TOOL" verify --arxiv 2406.04329
 
-# Astra (think) — debate / critique (reuse same thread via --name + resume)
-python3 "$CODEX_NODE" run --role think --effort xhigh --name battle-01 \
+# Astra (think) — debate / critique (defaults to ultra, non-fast service_tier="default")
+python3 "$CODEX_NODE" run --role think --name battle-01 \
   --cwd /path/to/project --context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md <<'EOF'
 ...
 EOF
 
-# Sol (code) — implement / debug / cross-review Hydrogen's code
-python3 "$CODEX_NODE" run --role code --effort high --name forge-f1 \
+# Sol (code) — implement / debug / review (defaults to ultra + Fast priority)
+python3 "$CODEX_NODE" run --role code --name forge-f1 \
   --cwd /path/to/project --context-file RESEARCH_STATE.md --context-file research/ASSUMPTIONS.md <<'EOF'
 ...
 EOF

@@ -1,12 +1,12 @@
 {
   "name": "starforge",
   "displayName": "StarForge",
-  "version": "2.1.0",
-  "description": "Six-model dual-family research & engineering forge uniting Gemini (Neon conductor/chronicler, Carbon thinker, Hydrogen coder) with Codex/GPT (Astra thinker/auditor, Sol coder/debugger, Terra runtime supervisor) for creative-vs-rigorous battles, mutual code review, Markdown shared memory, and safe Git checkpoints.",
+  "version": "2.2.0",
+  "description": "Tri-family research & engineering forge uniting Gemini (Neon High conductor/chronicler/reviewer, Neon-XHigh & Carbon thinkers, Hydrogen Low watcher), Claude Opus 5.5 (ideation, plan locking & twice-daily reviews), and Codex/GPT (Astra non-fast thinker & scheduled read-only cold auditor, Sol ultra+Fast primary coder/debugger, Terra runtime supervisor) with Markdown shared memory, executive-brief digests, and safe Git checkpoints.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "用 StarForge 让 Carbon 和 Astra 对撞这个研究想法，定案后交给 Hydrogen 和 Sol 实现互审",
-    "把当前模块的编码与 Debug 交给 Sol 和 Hydrogen 双核互查，Terra 盯着跑通测试并记入 Markdown",
-    "读 RESEARCH_STATE.md 接续进度，让 Neon 整理实验结论、优化下一轮 Prompt 并安全提交 Git"
+    "用 StarForge 启动四强三轮思想对撞（Neon-XHigh × Carbon × Opus 5.5 × Astra ultra 非 Fast），定案后交给 Sol ultra Fast 实现并由 Neon High 交叉复核",
+    "用 Astra high 非 Fast（只读）对最近 24 小时 Gemini 主导的任务、Git 提交与原始回执做一次零上下文冷审计",
+    "读 RESEARCH_STATE.md 接续进度，汇总核心实证结论并按简报体整理今日进展后安全提交 Git"
   ]
 }

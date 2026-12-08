@@ -28,23 +28,27 @@ from typing import Any, Dict, List, Optional, Tuple
 ROLE_DEFAULTS: Dict[str, Dict[str, str]] = {
     "think": {
         "model": os.environ.get("CODEX_COLLAB_MODEL_THINK", "gpt-6.2-astra"),
-        "effort": os.environ.get("CODEX_COLLAB_EFFORT_THINK", "high"),
-        "description": "Deep thinking, architecture/method refinement, novelty/claim judgment, adversarial review",
+        "effort": os.environ.get("CODEX_COLLAB_EFFORT_THINK", "ultra"),
+        "service_tier": os.environ.get("CODEX_COLLAB_TIER_THINK", "default"),
+        "description": "Deep thinking, 4-expert council reviews, architecture/method refinement, novelty/claim judgment, adversarial review (ultra, non-fast)",
     },
     "code": {
         "model": os.environ.get("CODEX_COLLAB_MODEL_CODE", "gpt-6.2-sol"),
-        "effort": os.environ.get("CODEX_COLLAB_EFFORT_CODE", "high"),
-        "description": "Idea implementation (spine + rungs), refactoring, complex debugging, review fixes",
+        "effort": os.environ.get("CODEX_COLLAB_EFFORT_CODE", "ultra"),
+        "service_tier": os.environ.get("CODEX_COLLAB_TIER_CODE", "priority"),
+        "description": "Idea implementation (spine + rungs), refactoring, complex debugging, review fixes (ultra + Fast priority)",
     },
     "exec": {
         "model": os.environ.get("CODEX_COLLAB_MODEL_EXEC", "gpt-6.1-terra"),
         "effort": os.environ.get("CODEX_COLLAB_EFFORT_EXEC", "medium"),
-        "description": "Supervised experiments, batch queues, GPU/log health checks, verification",
+        "service_tier": os.environ.get("CODEX_COLLAB_TIER_EXEC", "priority"),
+        "description": "Supervised experiments, batch queues, GPU/log health checks, verification (Fast priority)",
     },
 }
 
 VALID_EFFORTS = ("low", "medium", "high", "xhigh", "max", "ultra")
 VALID_SANDBOXES = ("full", "workspace-write", "read-only")
+VALID_SERVICE_TIERS = ("default", "priority", "flex")
 
 
 def utc_now_iso() -> str:
@@ -157,6 +161,7 @@ def record_session(
     cwd: str,
     prompt_preview: str,
     action: str,
+    service_tier: str = "default",
 ) -> None:
     if not thread_id:
         return
@@ -184,6 +189,7 @@ def record_session(
                 entry["role"] = role
                 entry["model"] = model
                 entry["effort"] = effort
+                entry["service_tier"] = service_tier
                 entry["cwd"] = cwd
                 entry["updated_at"] = now
                 entry["turns"] = int(entry.get("turns", 1)) + 1
@@ -201,6 +207,7 @@ def record_session(
                     "role": role,
                     "model": model,
                     "effort": effort,
+                    "service_tier": service_tier,
                     "cwd": cwd,
                     "created_at": now,
                     "updated_at": now,
@@ -272,7 +279,8 @@ def resolve_model_and_effort(
     fallback_role: str = "code",
     prev_meta: Optional[Dict[str, Any]] = None,
     default_effort_override: Optional[str] = None,
-) -> Tuple[str, str, str]:
+    service_tier_override: Optional[str] = None,
+) -> Tuple[str, str, str, str]:
     effective_role = role or (prev_meta.get("role") if prev_meta else None) or fallback_role
     preset = ROLE_DEFAULTS.get(effective_role, ROLE_DEFAULTS["code"])
 
@@ -296,7 +304,16 @@ def resolve_model_and_effort(
     else:
         effort = preset["effort"]
 
-    return effective_role, model, effort
+    if service_tier_override:
+        service_tier = service_tier_override
+    elif role:
+        service_tier = preset["service_tier"]
+    elif prev_meta and prev_meta.get("service_tier"):
+        service_tier = prev_meta["service_tier"]
+    else:
+        service_tier = preset["service_tier"]
+
+    return effective_role, model, effort, service_tier
 
 
 def log_progress(msg: str, enabled: bool) -> None:
@@ -445,6 +462,7 @@ def emit_result(
     cwd: str,
     alias: Optional[str],
     json_output: bool,
+    service_tier: str = "default",
 ) -> None:
     payload = {
         "ok": result["ok"],
@@ -454,6 +472,7 @@ def emit_result(
         "role": role,
         "model": model,
         "effort": effort,
+        "service_tier": service_tier,
         "sandbox": sandbox,
         "cwd": cwd,
         "usage": result["usage"],
@@ -474,7 +493,7 @@ def emit_result(
     print(f"thread_id: {payload['thread_id'] or '(none)'}")
     if alias:
         print(f"alias    : {alias}")
-    print(f"routing  : role={role} | model={model} | effort={effort} | sandbox={sandbox}")
+    print(f"routing  : role={role} | model={model} | effort={effort} | tier={service_tier} | sandbox={sandbox}")
     print(f"cwd      : {cwd}")
     if payload["usage"]:
         u = payload["usage"]
@@ -509,9 +528,11 @@ def add_common_exec_flags(
     images: List[str],
     ephemeral: bool,
     output_file: Optional[str],
+    service_tier: str = "default",
 ) -> None:
     cmd.extend(["-m", model])
     cmd.extend(["-c", f'model_reasoning_effort="{effort}"'])
+    cmd.extend(["-c", f'service_tier="{service_tier}"'])
     if sandbox == "full":
         cmd.append("--dangerously-bypass-approvals-and-sandbox")
     elif supports_sandbox_flag:
@@ -573,7 +594,9 @@ def cmd_sessions(args: argparse.Namespace) -> int:
 def cmd_run(args: argparse.Namespace) -> int:
     codex_bin = find_codex_bin()
     cwd = str(Path(args.cwd).expanduser().resolve())
-    role, model, effort = resolve_model_and_effort(args.role, args.model, args.effort, fallback_role="code")
+    role, model, effort, service_tier = resolve_model_and_effort(
+        args.role, args.model, args.effort, fallback_role="code", service_tier_override=args.service_tier
+    )
     prompt_text = read_prompt(args.prompt, args.prompt_file, required=True)
     prompt_text = prepend_file_references(
         prompt_text,
@@ -596,6 +619,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         images=args.image or [],
         ephemeral=args.ephemeral,
         output_file=args.output_file,
+        service_tier=service_tier,
     )
     cmd.append("-")
 
@@ -610,21 +634,23 @@ def cmd_run(args: argparse.Namespace) -> int:
             cwd=cwd,
             prompt_preview=prompt_text,
             action="run",
+            service_tier=service_tier,
         )
-    emit_result(result, role, model, effort, args.sandbox, cwd, args.name, args.json_output)
+    emit_result(result, role, model, effort, args.sandbox, cwd, args.name, args.json_output, service_tier=service_tier)
     return 0 if result["ok"] else (result["exit_code"] or 1)
 
 
 def cmd_audit(args: argparse.Namespace) -> int:
-    """Cold independent read-only audit/review (defaults to Astra ultra, read-only)."""
+    """Cold independent read-only audit/review (defaults to Astra ultra, non-fast, read-only)."""
     codex_bin = find_codex_bin()
     cwd = str(Path(args.cwd).expanduser().resolve())
-    role, model, effort = resolve_model_and_effort(
+    role, model, effort, service_tier = resolve_model_and_effort(
         args.role,
         args.model,
         args.effort,
         fallback_role="think",
-        default_effort_override="ultra",
+        default_effort_override="high",
+        service_tier_override=args.service_tier,
     )
     prompt_text = read_prompt(args.prompt, args.prompt_file, required=True)
     prompt_text = prepend_file_references(
@@ -650,6 +676,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
         images=args.image or [],
         ephemeral=args.ephemeral,
         output_file=args.output_file,
+        service_tier=service_tier,
     )
     cmd.append("-")
 
@@ -664,8 +691,9 @@ def cmd_audit(args: argparse.Namespace) -> int:
             cwd=cwd,
             prompt_preview=prompt_text,
             action="audit",
+            service_tier=service_tier,
         )
-    emit_result(result, role, model, effort, "read-only", cwd, args.name, args.json_output)
+    emit_result(result, role, model, effort, "read-only", cwd, args.name, args.json_output, service_tier=service_tier)
     return 0 if result["ok"] else (result["exit_code"] or 1)
 
 
@@ -674,8 +702,13 @@ def cmd_resume(args: argparse.Namespace) -> int:
     target, prev_meta = resolve_session(args.session)
     cwd_raw = args.cwd or (prev_meta.get("cwd") if prev_meta else None) or os.getcwd()
     cwd = str(Path(cwd_raw).expanduser().resolve())
-    role, model, effort = resolve_model_and_effort(
-        args.role, args.model, args.effort, fallback_role="code", prev_meta=prev_meta
+    role, model, effort, service_tier = resolve_model_and_effort(
+        args.role,
+        args.model,
+        args.effort,
+        fallback_role="code",
+        prev_meta=prev_meta,
+        service_tier_override=args.service_tier,
     )
     prompt_text = read_prompt(args.prompt, args.prompt_file, required=True)
     prompt_text = prepend_file_references(
@@ -697,6 +730,7 @@ def cmd_resume(args: argparse.Namespace) -> int:
         images=args.image or [],
         ephemeral=args.ephemeral,
         output_file=args.output_file,
+        service_tier=service_tier,
     )
     if target == "--last":
         cmd.append("--last")
@@ -717,8 +751,9 @@ def cmd_resume(args: argparse.Namespace) -> int:
             cwd=cwd,
             prompt_preview=prompt_text,
             action="resume",
+            service_tier=service_tier,
         )
-    emit_result(result, role, model, effort, args.sandbox, cwd, alias, args.json_output)
+    emit_result(result, role, model, effort, args.sandbox, cwd, alias, args.json_output, service_tier=service_tier)
     return 0 if result["ok"] else (result["exit_code"] or 1)
 
 
@@ -729,8 +764,13 @@ def cmd_fork(args: argparse.Namespace) -> int:
         raise ValueError("Cannot fork 'last' without a tracked session ID; pass an explicit alias or thread_id.")
     cwd_raw = args.cwd or (prev_meta.get("cwd") if prev_meta else None) or os.getcwd()
     cwd = str(Path(cwd_raw).expanduser().resolve())
-    role, model, effort = resolve_model_and_effort(
-        args.role, args.model, args.effort, fallback_role="code", prev_meta=prev_meta
+    role, model, effort, service_tier = resolve_model_and_effort(
+        args.role,
+        args.model,
+        args.effort,
+        fallback_role="code",
+        prev_meta=prev_meta,
+        service_tier_override=args.service_tier,
     )
     prompt_text = read_prompt(args.prompt, args.prompt_file, required=True)
     prompt_text = prepend_file_references(
@@ -752,6 +792,7 @@ def cmd_fork(args: argparse.Namespace) -> int:
         images=args.image or [],
         ephemeral=args.ephemeral,
         output_file=args.output_file,
+        service_tier=service_tier,
     )
     cmd.extend([target, "-"])
 
@@ -766,16 +807,22 @@ def cmd_fork(args: argparse.Namespace) -> int:
             cwd=cwd,
             prompt_preview=prompt_text,
             action="fork",
+            service_tier=service_tier,
         )
-    emit_result(result, role, model, effort, args.sandbox, cwd, args.name, args.json_output)
+    emit_result(result, role, model, effort, args.sandbox, cwd, args.name, args.json_output, service_tier=service_tier)
     return 0 if result["ok"] else (result["exit_code"] or 1)
 
 
 def cmd_review(args: argparse.Namespace) -> int:
     codex_bin = find_codex_bin()
     cwd = str(Path(args.cwd).expanduser().resolve())
-    role, model, effort = resolve_model_and_effort(
-        args.role, args.model, args.effort, fallback_role="think", default_effort_override="xhigh"
+    role, model, effort, service_tier = resolve_model_and_effort(
+        args.role,
+        args.model,
+        args.effort,
+        fallback_role="think",
+        default_effort_override="high",
+        service_tier_override=args.service_tier,
     )
     prompt_text = read_prompt(args.prompt, args.prompt_file, required=False)
 
@@ -799,6 +846,7 @@ def cmd_review(args: argparse.Namespace) -> int:
         images=[],
         ephemeral=args.ephemeral,
         output_file=args.output_file,
+        service_tier=service_tier,
     )
     if prompt_text:
         cmd.append("-")
@@ -819,8 +867,9 @@ def cmd_review(args: argparse.Namespace) -> int:
             cwd=cwd,
             prompt_preview=prompt_text or "(code review)",
             action="review",
+            service_tier=service_tier,
         )
-    emit_result(result, role, model, effort, args.sandbox, cwd, args.name, args.json_output)
+    emit_result(result, role, model, effort, args.sandbox, cwd, args.name, args.json_output, service_tier=service_tier)
     return 0 if result["ok"] else (result["exit_code"] or 1)
 
 
@@ -849,6 +898,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--role", choices=list(ROLE_DEFAULTS.keys()), default=default_role)
         p.add_argument("--model", help="Explicit Codex model slug override")
         p.add_argument("--effort", choices=VALID_EFFORTS, help="Reasoning effort override")
+        p.add_argument("--service-tier", choices=VALID_SERVICE_TIERS, help="Codex service_tier override (default=non-fast, priority=Fast)")
         if include_sandbox:
             p.add_argument("--sandbox", choices=VALID_SANDBOXES, default="full")
         p.add_argument("--cwd", default=default_cwd, help="Working directory for Codex")
