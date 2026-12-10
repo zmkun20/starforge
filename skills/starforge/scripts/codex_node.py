@@ -36,7 +36,7 @@ ROLE_DEFAULTS: Dict[str, Dict[str, str]] = {
         "model": os.environ.get("CODEX_COLLAB_MODEL_CODE", "gpt-6.2-sol"),
         "effort": os.environ.get("CODEX_COLLAB_EFFORT_CODE", "ultra"),
         "service_tier": os.environ.get("CODEX_COLLAB_TIER_CODE", "priority"),
-        "description": "Idea implementation (spine + rungs), refactoring, complex debugging, review fixes (ultra + Fast priority)",
+        "description": "Idea implementation (spine + rungs), refactoring, complex debugging, review fixes (ultra + Fast priority; mandatory GPT x Neon High cross-verification)",
     },
     "exec": {
         "model": os.environ.get("CODEX_COLLAB_MODEL_EXEC", "gpt-6.1-terra"),
