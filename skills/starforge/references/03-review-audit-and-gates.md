@@ -9,7 +9,7 @@ Use this module whenever judging quality, auditing experiment honesty, deciding 
 | Layer | Models | Allowed | Forbidden |
 | :--- | :--- | :--- | :--- |
 | **Execution / Fan-Out** | `Sol`, `Terra`, `Hydrogen-Low` (AGY watcher), Antigravity `research` subagents | Propose candidates, write code, run experiments, collect raw logs, mechanically deduplicate | Self-acquitting a phase as `accepted`, judging own experiment integrity |
-| **Acceptance Jury** | Cold cross-family **`Astra`** (`gpt-6.2-astra`, `xhigh`/`ultra`, `read-only`), cross-family **`Sol` ↔ `Neon High`** code peer-review, **OR** deterministic verifiers (`pytest`, `research_state.py check-evidence`) | Render novelty verdicts, review scores, integrity rulings (A–F), result-to-claim verdicts | Mutating the repo during an audit |
+| **Acceptance Jury** | Cold cross-family **`Astra`** (`gpt-6.3-astra`, `xhigh`/`ultra`, `read-only`), cross-family **`Sol` ↔ `Neon High`** code peer-review, **OR** deterministic verifiers (`pytest`, `research_state.py check-evidence`) | Render novelty verdicts, review scores, integrity rulings (A–F), result-to-claim verdicts | Mutating the repo during an audit |
 
 **`done` ≠ `accepted`**:
 - `research_state.py phase-set ... done` marks execution complete.
@@ -41,7 +41,7 @@ Iterate `review → fix → verify → re-review` until accepted or `MAX_ROUNDS 
 Run after experiments finish and **before** accepting headline metrics.
 
 1. **`Neon` collects ONLY raw file paths** (eval scripts, result JSON/CSVs, configs, `research/EXPERIMENT_INDEX.md`, `research/FINDINGS.md`). **NEVER summarize, spin, or interpret the files for the auditor.**
-2. Invoke `codex_node.py audit --effort ultra --cwd <project> --file <p1> --file <p2> ...` (`gpt-6.2-astra`, `read-only`) with Checks **A–F**:
+2. Invoke `codex_node.py audit --effort ultra --cwd <project> --file <p1> --file <p2> ...` (`gpt-6.3-astra`, `read-only`) with Checks **A–F**:
    - **A. Ground Truth Provenance**: Real dataset GT / official eval script vs model-derived pseudo-GT (`FAIL` if undeclared synthetic GT).
    - **B. Score Normalization Fraud**: Dividing by model's own max/min/mean or hiding raw scores (`FAIL` if prediction-statistic denominator masks true score).
    - **C. Result File Existence & Number Fidelity**: Every claimed number exists at the exact path, matches the metric key, and comes from a `DONE`/`FINAL` run (`FAIL` on missing files or mismatches).

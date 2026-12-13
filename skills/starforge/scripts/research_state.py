@@ -367,7 +367,7 @@ def cmd_phase_accept(args: argparse.Namespace) -> int:
             if tok in reviewer_lower:
                 raise ValueError(
                     f"Refusing self-acquittal: reviewer `{args.reviewer}` looks same-family as executor. "
-                    "Use a cross-model reviewer (e.g. `gpt-6.2-astra`) or `deterministic:<tool>`."
+                    "Use a cross-model reviewer (e.g. `gpt-6.3-astra`) or `deterministic:<tool>`."
                 )
 
     def _mutate(data: Dict[str, Any]) -> None:
@@ -748,7 +748,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_acc.add_argument("run_id")
     p_acc.add_argument("phase")
     p_acc.add_argument("--verdict-id", required=True, help="Durable thread_id, trace path, or verifier receipt")
-    p_acc.add_argument("--reviewer", required=True, help="Cross-model reviewer (e.g. gpt-6.2-astra) or deterministic:<tool>")
+    p_acc.add_argument("--reviewer", required=True, help="Cross-model reviewer (e.g. gpt-6.3-astra) or deterministic:<tool>")
     p_acc.add_argument("--verdict", default="PASS")
     p_acc.add_argument("--score", type=float)
     p_acc.add_argument("--force", action="store_true", help="Allow accepting without prior `done` (deterministic-only phase)")

@@ -35,7 +35,7 @@ Before writing code for any non-trivial feature or idea, enforce two invariants:
 | **3. Parallel Split + Mutual Review** | Two disjoint modules / independent scripts in one sprint | 1. `neon-review` (`gemini-4-neon-high`) works in `swarm` `workspace:"share"` (commits to its branch); `Sol` works in `codex_node.py --worktree` (or disjoint directory).<br>2. Once both finish, `Neon High` reviews `Sol`'s diff and `Sol` reviews `Neon High`'s diff.<br>3. `Neon` merges both branches, runs unified tests, kills temporary worktrees, and checkpoints Git! |
 
 ### End-of-Build Cold Silent-Assumption Sweep (`Astra`)
-After all rungs pass and `Sol` ↔ `Neon High` review is clean, run `codex_node.py audit --effort xhigh` (`gpt-6.2-astra`, `read-only`) on the `git diff` + `research/ASSUMPTIONS.md` to catch any undeclared `interface`/`semantic` assumptions (added to `ASSUMPTIONS.md` with `Source: sweep`).
+After all rungs pass and `Sol` ↔ `Neon High` review is clean, run `codex_node.py audit --effort xhigh` (`gpt-6.3-astra`, `read-only`) on the `git diff` + `research/ASSUMPTIONS.md` to catch any undeclared `interface`/`semantic` assumptions (added to `ASSUMPTIONS.md` with `Source: sweep`).
 
 ---
 

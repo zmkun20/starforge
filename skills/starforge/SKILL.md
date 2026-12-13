@@ -6,7 +6,7 @@ description: >-
   Gemini-side code reviewer; Neon-XHigh & Carbon High as thinkers; Hydrogen Low
   as lightweight AGY watcher), Claude Opus 5.5 (claude-opus-5-5-high,
   exclusively for ideation, plan locking & twice-daily periodic reviews), and
-  Codex/GPT (gpt-6.2-astra ultra non-fast as rigorous thinker/auditor;
+  Codex/GPT (gpt-6.3-astra ultra non-fast as rigorous thinker/auditor;
   gpt-6.2-sol ultra + Fast priority as primary coder/debugger/reviewer;
   gpt-6.1-terra Fast as runtime supervisor) with ARIS long-horizon scientific rigor
   (verified survey, 4-thinker 3-round battles, twice-daily pre-digest reviews,
@@ -44,7 +44,7 @@ Skill root (global install): `~/.gemini/config/plugins/codex-collab/skills/starf
 - **`Neon` (`High`) — Main Conversation Coordinator**:
   - Stays in the main session. Owns user communication, readable Chinese reporting & HTML daily/weekly digests (**strictly in crisp "下属给领导汇报" executive-brief style**: conclusions first, natural plain Chinese, zero internal jargon/codenames, avoid dumping excessive numbers or bloated tables — keep only the 3–5 verified headline figures that matter for decisions while archiving full tables in Markdown/JSON, and ensure 100% accuracy on every reported number), task framing, **prompt optimization / Task Brief writing**, moderating 4-thinker battles, maintaining `RESEARCH_STATE.md` + `research/*.md`, verifying final diffs, and running Git checkpoints.
 - **`Neon-XHigh` (`gemini-4-neon-xhigh`) + `Carbon` (`gemini-4-carbon-high`) + `Opus` (`claude-opus-5-5-high`) — Thinking Arena Specialists**:
-  - Spawned via native `swarm` (`workspace:"inherit"`) **strictly for idea exploration, architectural trade-off debates, and plan locking** alongside **`Astra` (`gpt-6.2-astra`, strictly `xhigh`→`ultra`!)**:
+  - Spawned via native `swarm` (`workspace:"inherit"`) **strictly for idea exploration, architectural trade-off debates, and plan locking** alongside **`Astra` (`gpt-6.3-astra`, strictly `xhigh`→`ultra`!)**:
     - `neon-xhigh` (`gemini-4-neon-xhigh`): systematic architectural depth & clean synthesis (complements `Carbon`'s divergent exploration).
     - `carbon` (`gemini-4-carbon-high`): bold, creative, divergent mechanisms.
     - `opus` (`claude-opus-5-5-high`): Anthropic frontier theoretical/structural critique — dedicated **exclusively** to ideation & plan locking (never routine coding/monitoring).
@@ -85,7 +85,7 @@ Every Codex node runs via `scripts/codex_node.py` with full local permissions (`
 
 | Role (`--role`) | Model (`env` override) | Default Effort & Tier | Escalation / Override Policy |
 | :--- | :--- | :--- | :--- |
-| **`Astra`** (`think` / `audit`) | `gpt-6.2-astra` (`CODEX_COLLAB_MODEL_THINK`) | **`ultra`**, **strictly non-fast `service_tier="default"`** | **4-Expert Council reviews (`09:00` & `20:00 BJT`), major battles, and scheduled zero-context `read-only` cold audits (`audit`)**: **`ultra`**, strictly non-fast (`service_tier="default"` — NEVER enable Fast on `Astra`). Can optionally pass `--effort high` for ultra-quick spot checks. |
+| **`Astra`** (`think` / `audit`) | `gpt-6.3-astra` (`CODEX_COLLAB_MODEL_THINK`) | **`ultra`**, **strictly non-fast `service_tier="default"`** | **4-Expert Council reviews (`09:00` & `20:00 BJT`), major battles, and scheduled zero-context `read-only` cold audits (`audit`)**: **`ultra`**, strictly non-fast (`service_tier="default"` — NEVER enable Fast on `Astra`). Can optionally pass `--effort high` for ultra-quick spot checks. |
 | **`Sol`** (`code`) | `gpt-6.2-sol` (`CODEX_COLLAB_MODEL_CODE`) | **`ultra`**, **Fast `service_tier="priority"`** | Default **`ultra` + Fast (`service_tier="priority"`)** for all implementation, refactoring, debugging, profiling, and code review; **every substantive change MUST be cross-verified by both GPT (`Sol`) and Gemini (`Neon High`)**. |
 | **`Terra`** (`exec`) | `gpt-6.1-terra` (`CODEX_COLLAB_MODEL_EXEC`) | `medium`, **Fast `service_tier="priority"`** | `low`: quick checks, status, metric extraction.<br>`medium`: sanity runs, test suites, single-run monitoring.<br>`high`+: multi-seed queues, OOM/NaN recovery loops. |
 
@@ -153,7 +153,7 @@ EOF
 
 # Deterministic evidence pre-check + acceptance + safe Git checkpoint
 python3 "$STATE_TOOL" check-evidence /path/to/project --claims research/claims_check.json
-python3 "$STATE_TOOL" phase-accept /path/to/project run_01 audit --verdict-id "codex:..." --reviewer "gpt-6.2-astra"
+python3 "$STATE_TOOL" phase-accept /path/to/project run_01 audit --verdict-id "codex:..." --reviewer "gpt-6.3-astra"
 python3 "$STATE_TOOL" checkpoint /path/to/project -m "exp(R003): log verified baseline results"
 ```
 

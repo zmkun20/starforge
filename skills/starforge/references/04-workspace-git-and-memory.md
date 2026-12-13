@@ -37,7 +37,7 @@ One of `Neon`'s highest-leverage jobs is writing **tailored prompts** that play 
 | Target Model | How `Neon` Tunes the Prompt |
 | :--- | :--- |
 | **`Carbon` (Gemini High)** | Encourage bold reframings, minimal-vs-frontier leaps, and conceptual elegance — **plus** require an explicit falsification test and complexity cap so ideas stay grounded. |
-| **`Astra` (GPT-6.2-Astra)** | Demand concrete `file:line` evidence, calibrated verdict limits, and **steelman-before-attack** on `Carbon`'s best ideas so skepticism stays constructive rather than reflexively defensive. |
+| **`Astra` (GPT-6.3-Astra)** | Demand concrete `file:line` evidence, calibrated verdict limits, and **steelman-before-attack** on `Carbon`'s best ideas so skepticism stays constructive rather than reflexively defensive. |
 | **`Neon High` (Gemini Reviewer)** | Provide clear architectural boundaries, clean interface contracts, and ask for holistic design/bug critique when cross-reviewing `Sol`'s diff. |
 | **`Hydrogen Low` (AGY Watcher)** | Use for lightweight Antigravity-side polling, log checks, and status verification (replaces retired `3.8 Flash`). |
 | **`Sol` (GPT-6.2-Sol)** | Write dense, unambiguous engineering briefs: **Goal, Exact Files/Scope, Conda/Env, Constraints (do not touch X), Exact Acceptance Command** — plus `--context-file` paths to local truth. |

@@ -4,7 +4,7 @@ Use this module for **Track A**: direction exploration, idea generation, calibra
 - **`Neon-XHigh`** (`gemini-4-neon-xhigh`): Systematic architectural depth, mathematical clarity, and base-model elegance.
 - **`Carbon`** (`gemini-4-carbon-high`): Expansive, divergent, bold mechanisms and conceptual reframing.
 - **`Opus 5.5`** (`claude-opus-5-5-high`, **ideation & plan locking ONLY**): Frontier Anthropic structural/statistical critique and clean experimental design (never wasted on routine coding or monitoring).
-- **`Astra`** (`gpt-6.2-astra`, **strictly `xhigh` → `ultra` minimum**): Brutal rigor, code-grounded feasibility stress-tests, novelty check, and cold `read-only` audits.
+- **`Astra`** (`gpt-6.3-astra`, **strictly `xhigh` → `ultra` minimum**): Brutal rigor, code-grounded feasibility stress-tests, novelty check, and cold `read-only` audits.
 
 ---
 
@@ -34,7 +34,7 @@ Never cite a paper title, author, venue, year, or arXiv ID from memory.
 - **`Neon-XHigh`** (`gemini-4-neon-xhigh`): Systematic architectural depth, clean base-model simplicity, rigorous quantitative breakdowns.
 - **`Carbon`** (`gemini-4-carbon-high`): Expansive, creative, divergent mechanisms and fresh scientific angles.
 - **`Opus 5.5`** (`claude-opus-5-5-high`, **ideation, plan locking & periodic strategy reviews ONLY**): Frontier structural/statistical rigor, experimental design clarity, and mechanism-first framing.
-- **`Astra`** (`gpt-6.2-astra`, **strictly `xhigh` → `ultra` minimum**): Brutal code-grounded skepticism, catching hidden confounds, prior-art overlap, and paper-claim gaps.
+- **`Astra`** (`gpt-6.3-astra`, **strictly `xhigh` → `ultra` minimum**): Brutal code-grounded skepticism, catching hidden confounds, prior-art overlap, and paper-claim gaps.
 - **`Neon` (`High`, Main Coordinator)**: Moderates the arena, packages cross-round summaries cleanly, decides whether 3 rounds suffice or 4+ rounds are needed, synthesizes the final **ADOPT / GATE / DROP** plan, and reports to the user in plain, jargon-free language.
 
 ### Standard 3-Round Protocol Before Launching Major Directions (Expandable to 4+ Rounds by `Neon`)

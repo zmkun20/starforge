@@ -4,7 +4,7 @@ Antigravity x Codex Research Bridge (codex_node.py).
 
 Zero external dependencies (Python 3.8+ standard library only).
 Provides:
-- Role-based routing: think (gpt-6.2-astra), code (gpt-6.2-sol), exec (gpt-6.1-terra)
+- Role-based routing: think (gpt-6.3-astra), code (gpt-6.2-sol), exec (gpt-6.1-terra)
 - Difficulty-adaptive reasoning effort up to `ultra`
 - Full local permissions by default for execution, read-only for independent `audit`
 - Disk-first `--context-file` / `--file` handoff so Codex reads real local files
@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 ROLE_DEFAULTS: Dict[str, Dict[str, str]] = {
     "think": {
-        "model": os.environ.get("CODEX_COLLAB_MODEL_THINK", "gpt-6.2-astra"),
+        "model": os.environ.get("CODEX_COLLAB_MODEL_THINK", "gpt-6.3-astra"),
         "effort": os.environ.get("CODEX_COLLAB_EFFORT_THINK", "ultra"),
         "service_tier": os.environ.get("CODEX_COLLAB_TIER_THINK", "default"),
         "description": "Deep thinking, 4-expert council reviews, architecture/method refinement, novelty/claim judgment, adversarial review (ultra, non-fast)",
