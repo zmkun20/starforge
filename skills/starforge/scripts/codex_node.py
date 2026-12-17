@@ -4,7 +4,7 @@ Antigravity x Codex Research Bridge (codex_node.py).
 
 Zero external dependencies (Python 3.8+ standard library only).
 Provides:
-- Role-based routing: think (gpt-6.3-astra), code (gpt-6.2-sol), exec (gpt-6.1-terra)
+- Role-based routing: think (gpt-6.3-astra ultra), code (gpt-6.3-astra high), exec (gpt-6.1-terra)
 - Difficulty-adaptive reasoning effort up to `ultra`
 - Full local permissions by default for execution, read-only for independent `audit`
 - Disk-first `--context-file` / `--file` handoff so Codex reads real local files
@@ -33,10 +33,10 @@ ROLE_DEFAULTS: Dict[str, Dict[str, str]] = {
         "description": "Deep thinking, 4-expert council reviews, architecture/method refinement, novelty/claim judgment, adversarial review (ultra, non-fast)",
     },
     "code": {
-        "model": os.environ.get("CODEX_COLLAB_MODEL_CODE", "gpt-6.2-sol"),
-        "effort": os.environ.get("CODEX_COLLAB_EFFORT_CODE", "ultra"),
-        "service_tier": os.environ.get("CODEX_COLLAB_TIER_CODE", "priority"),
-        "description": "Idea implementation (spine + rungs), refactoring, complex debugging, review fixes (ultra + Fast priority; mandatory GPT x Neon High cross-verification)",
+        "model": os.environ.get("CODEX_COLLAB_MODEL_CODE", "gpt-6.3-astra"),
+        "effort": os.environ.get("CODEX_COLLAB_EFFORT_CODE", "high"),
+        "service_tier": os.environ.get("CODEX_COLLAB_TIER_CODE", "default"),
+        "description": "Idea implementation (spine + rungs), refactoring, complex debugging, review fixes (gpt-6.3-astra high, standard non-fast; mandatory Neon High independent diff review with anti-defensive-code check)",
     },
     "exec": {
         "model": os.environ.get("CODEX_COLLAB_MODEL_EXEC", "gpt-6.1-terra"),

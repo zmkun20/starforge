@@ -1,6 +1,6 @@
 # Module 04 — `Neon` Chronicler Protocol: Markdown Memory, Prompt Craft, Workspace Hygiene & Safe Git
 
-**`Neon` (`High`)** is StarForge's chief chronicler, prompt engineer, and workspace steward. Clear, human-readable Markdown records + sharp prompts + disciplined Git commits are what let all 6 models (`Neon`, `Carbon`, `Hydrogen`, `Astra`, `Sol`, `Terra`) work together seamlessly across days and fresh conversations.
+**`Neon` (`High`)** is StarForge's chief chronicler, prompt engineer, and workspace steward. Clear, human-readable Markdown records + sharp prompts + disciplined Git commits are what let all models (`Neon`, `Carbon`, `Hydrogen`, `Opus 5.5`, `Astra`, `Terra`) work together seamlessly across days and fresh conversations.
 
 ---
 
@@ -38,9 +38,9 @@ One of `Neon`'s highest-leverage jobs is writing **tailored prompts** that play 
 | :--- | :--- |
 | **`Carbon` (Gemini High)** | Encourage bold reframings, minimal-vs-frontier leaps, and conceptual elegance — **plus** require an explicit falsification test and complexity cap so ideas stay grounded. |
 | **`Astra` (GPT-6.3-Astra)** | Demand concrete `file:line` evidence, calibrated verdict limits, and **steelman-before-attack** on `Carbon`'s best ideas so skepticism stays constructive rather than reflexively defensive. |
-| **`Neon High` (Gemini Reviewer)** | Provide clear architectural boundaries, clean interface contracts, and ask for holistic design/bug critique when cross-reviewing `Sol`'s diff. |
+| **`Neon High` (Gemini Reviewer)** | Provide clear architectural boundaries, clean interface contracts, and run `scripts/neon-review.txt` on `Astra (high)`'s actual diff — explicitly auditing correctness AND 「无效防御性代码」. |
 | **`Hydrogen Low` (AGY Watcher)** | Use for lightweight Antigravity-side polling, log checks, and status verification (replaces retired `3.8 Flash`). |
-| **`Sol` (GPT-6.2-Sol)** | Write dense, unambiguous engineering briefs: **Goal, Exact Files/Scope, Conda/Env, Constraints (do not touch X), Exact Acceptance Command** — plus `--context-file` paths to local truth. |
+| **`Astra` (`code`, `gpt-6.3-astra` `high`, `default`)** | Write dense, unambiguous engineering briefs: **Goal, Exact Files/Scope, Conda/Env, Constraints (do not touch X, avoid unnecessary defensive boilerplate/fallback wrappers), Exact Acceptance Command** — plus `--context-file` paths to local truth. |
 | **`Terra` (GPT-6.1-terra)** | Give exact launch commands, GPU/VRAM/NaN watch thresholds, expected output JSON paths, and explicit failure-stop rules so runs never hang silently. |
 
 ---
@@ -71,7 +71,7 @@ Every model reads local disk truth rather than stale chat paraphrases:
 | **`Astra`** (`think`) | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md` (or `LITERATURE.md`) |
 | **`Neon High`** (`swarm` / main) | `RESEARCH_STATE.md`, `research/PROPOSAL.md`, `research/ASSUMPTIONS.md`, target `src/` or `git diff` |
 | **`Hydrogen Low`** (`swarm` watcher) | `RESEARCH_STATE.md`, target log/metric paths |
-| **`Sol`** (`code`) | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md --context-file research/ASSUMPTIONS.md` |
+| **`Astra` (`code`, `high`)** | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md --context-file research/ASSUMPTIONS.md` |
 | **`Terra`** (`exec`) | `--context-file RESEARCH_STATE.md --context-file research/EXPERIMENT_PLAN.md --context-file research/EXPERIMENT_INDEX.md` |
 | **`Astra` Cold Audit** (`audit`) | **Raw paths ONLY** via `--file` (eval scripts, raw metrics JSONs, configs, `EXPERIMENT_INDEX.md`) — **ZERO executor spin** |
 
@@ -83,7 +83,7 @@ Every model reads local disk truth rather than stale chat paraphrases:
 - **Timely Git Milestones**: Commit cleanly at every verified boundary using `research_state.py checkpoint`:
   - `research(init): bootstrap workspace, problem anchor, and gitignore`
   - `research(plan): record Carbon-Astra proposal, assumptions, and experiment plan`
-  - `feat(spine): F0 runnable skeleton verified` / `feat(<mod>): Fi verified after Sol-Neon review`
+  - `feat(spine): F0 runnable skeleton verified` / `feat(<mod>): Fi verified after Astra-Neon review`
   - `fix(<mod>): <concise root cause>`
   - `exp(<run_id>): log verified metrics, evidence check, and findings`
   - `review(round-N): address cross-family audit findings`

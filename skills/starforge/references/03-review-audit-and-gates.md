@@ -8,8 +8,8 @@ Use this module whenever judging quality, auditing experiment honesty, deciding 
 
 | Layer | Models | Allowed | Forbidden |
 | :--- | :--- | :--- | :--- |
-| **Execution / Fan-Out** | `Sol`, `Terra`, `Hydrogen-Low` (AGY watcher), Antigravity `research` subagents | Propose candidates, write code, run experiments, collect raw logs, mechanically deduplicate | Self-acquitting a phase as `accepted`, judging own experiment integrity |
-| **Acceptance Jury** | Cold cross-family **`Astra`** (`gpt-6.3-astra`, `xhigh`/`ultra`, `read-only`), cross-family **`Sol` ↔ `Neon High`** code peer-review, **OR** deterministic verifiers (`pytest`, `research_state.py check-evidence`) | Render novelty verdicts, review scores, integrity rulings (A–F), result-to-claim verdicts | Mutating the repo during an audit |
+| **Execution / Fan-Out** | `Astra (code)`, `Terra`, `Hydrogen-Low` (AGY watcher), Antigravity `research` subagents | Propose candidates, write code, run experiments, collect raw logs, mechanically deduplicate | Self-acquitting a phase as `accepted`, judging own experiment integrity |
+| **Acceptance Jury** | Cold cross-family **`Astra`** (`gpt-6.3-astra`, `xhigh`/`ultra`, `read-only`), cross-family **`Astra (high)` ↔ `Neon High`** code peer-review (`neon-review.txt`), **OR** deterministic verifiers (`pytest`, `research_state.py check-evidence`) | Render novelty verdicts, review scores, integrity rulings (A–F), result-to-claim verdicts | Mutating the repo during an audit |
 
 **`done` ≠ `accepted`**:
 - `research_state.py phase-set ... done` marks execution complete.
@@ -31,7 +31,7 @@ Iterate `review → fix → verify → re-review` until accepted or `MAX_ROUNDS 
 2. **Stop Condition (BOTH must hold)**:
    - `Score >= 6/10` **AND** `Verdict ∈ {"ready", "almost"}` → call `phase-accept` and stop!
    - Never stop early on high score + `not ready`; never wrap this loop in a cron/timer!
-3. **Fix & Verify**: `Neon` turns findings into crisp Task Briefs → `Sol` implements fixes → `Neon High` cross-checks the diff → `Terra` (or `Hydrogen-Low` inside AGY) re-runs verification tests → `Neon` logs the round in `research/REVIEWS.md` + `RESEARCH_STATE.md` and runs `research_state.py checkpoint -m "review(round-N): address Astra findings"`.
+3. **Fix & Verify**: `Neon` turns findings into crisp Task Briefs → `Astra (high)` implements fixes → `Neon High` cross-checks the diff (`scripts/neon-review.txt`, including 「无效防御性代码」) → `Terra` (or `Hydrogen-Low` inside AGY) re-runs verification tests → `Neon` logs the round in `research/REVIEWS.md` + `RESEARCH_STATE.md` and runs `research_state.py checkpoint -m "review(round-N): address Astra findings"`.
 4. Resume the **same** `Astra` thread (`codex_node.py resume`) for the next round.
 
 ---
@@ -48,7 +48,7 @@ Run after experiments finish and **before** accepting headline metrics.
    - **D. Dead Code Detection**: Metric functions defined in eval scripts are actually called and serialized (`WARN` if unused).
    - **E. Scope Honesty**: Wording ("comprehensive", "robust") matches actual tested scenes/datasets/splits/seeds (`WARN` if overstated).
    - **F. Evaluation Type Classification**: Label explicitly as `real_gt` | `synthetic_proxy` | `self_supervised_proxy` | `simulation_only` | `human_eval`.
-3. `Neon` records the full `PASS | WARN | FAIL` verdict + `file:line` evidence in `research/REVIEWS.md`. On `FAIL`: block claim acceptance, fix eval code with `Sol` + `Neon High` review, re-run with `Terra`, and re-audit.
+3. `Neon` records the full `PASS | WARN | FAIL` verdict + `file:line` evidence in `research/REVIEWS.md`. On `FAIL`: block claim acceptance, fix eval code with `Astra (high)` + `Neon High` review, re-run with `Terra`, and re-audit.
 
 ---
 
@@ -80,4 +80,4 @@ Pass ONLY claims that cleared Step 1 + raw deltas + baseline provenance + caveat
    - Priority: (1) Component removal/replacement → (2) Simpler design-choice comparisons → (3) Critical hyperparameter sensitivity.
    - Every ablation specifies `what_it_tests` and `expected_if_component_matters`. List **Unnecessary Ablations to Skip** explicitly.
 2. *(Optional)* **`Carbon` (`High`)** suggests 1–2 creative diagnostic stress tests that reveal *why* the mechanism works or where it breaks.
-3. **`Neon` (`High`)** checks compute budget, prioritizes **config-only ablations first**, schedules execution via `Sol`/`Terra`, and records ALL ablation outcomes (including negative/no-op results!) in `research/EXPERIMENT_INDEX.md` and `research/FINDINGS.md`.
+3. **`Neon` (`High`)** checks compute budget, prioritizes **config-only ablations first**, schedules execution via `Astra (high)`/`Terra`, and records ALL ablation outcomes (including negative/no-op results!) in `research/EXPERIMENT_INDEX.md` and `research/FINDINGS.md`.

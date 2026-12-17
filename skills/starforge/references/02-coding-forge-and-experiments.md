@@ -1,4 +1,4 @@
-# Module 02 — The `Sol` × `Neon-High` Coding Forge & `Terra` / `Hydrogen-Low` Watchtower
+# Module 02 — The `Astra (high)` × `Neon-High` Coding Forge & `Terra` / `Hydrogen-Low` Watchtower
 
 Use this module for **Track B (implementing an idea / building or fixing code)** and **Track C (claim-driven experiment planning, sanity-first auto-debug, and supervised execution)**.
 
@@ -19,23 +19,24 @@ Before writing code for any non-trivial feature or idea, enforce two invariants:
 
 ---
 
-## Part B: The `Sol` × `Neon-High` Dual-Family Coding & Mutual Bug-Review Protocol
+## Part B: The `Astra (high)` × `Neon-High` Dual-Family Coding & Anti-Defensive Review Protocol
 
-### Why Pair `Sol` (GPT-6.2-Sol) with `Neon High` (Gemini)?
-- **`Sol` (`gpt-6.2-sol`, `high` → `xhigh`/`max`/`ultra`)**: Primary autonomous builder & debugger — excels at deep multi-file implementations, tricky CUDA/PyTorch/runtime bugs, and exhaustive test fixes (abundant GPT Fast quota).
-- **`Neon High` (`gemini-4-neon-high`, main session or dedicated `swarm` reviewer)**: Stronger Gemini-side cross-family code reviewer & parallel architect (replaces `Hydrogen` for code review) — excels at spotting subtle logic/protocol bugs, spec drift, awkward abstractions, and silent assumptions.
-- **Mutual Restraint**: Neither coder self-approves! Every substantial diff written by one family is inspected by the other family before `Neon` signs off and commits.
+### Why Pair `Astra` (`gpt-6.3-astra`, `high`, non-fast) with `Neon High` (Gemini)?
+- **`Astra` (`gpt-6.3-astra`, `high`, standard `service_tier="default"`, NEVER Fast)**: Primary autonomous builder, debugger, and refactorer — excels at clean multi-file implementations, tricky CUDA/PyTorch/simulator bugs, and focused test fixes.
+- **`Neon High` (`gemini-4-neon-high`, main session or dedicated `swarm` reviewer)**: Mandatory independent cross-family code reviewer using [scripts/neon-review.txt](../scripts/neon-review.txt) — checks correctness, regressions, data integrity, test coverage, AND a standalone **「无效防御性代码」 (Unnecessary Defensive Code)** audit.
+- **Anti-Defensive-Code Guardrail**: GPT models tend to over-add redundant `isinstance`/None/bounds checks, unreachable branches, layered `try/except` blocks that swallow errors or return fake-success fallbacks, and speculative compatibility wrappers/flags. `Neon High` MUST explicitly flag every redundant guard with `file:line`, existing upstream guarantee, minimal removal/merge advice, and verification command (while preserving genuine boundary guards for untrusted inputs, permissions, corrupted files, network, and resource cleanup).
+- **Mutual Restraint**: Neither coder self-approves! Every substantial diff written by `Astra (high)` is reviewed by `Neon High`, fixes go back to `Astra (high)`, and `Neon High` re-verifies the revised diff before `Neon` signs off and commits.
 
 ### Three Operating Patterns (Chosen by `Neon`)
 
 | Pattern | Best For | Workflow |
 | :--- | :--- | :--- |
-| **1. `Sol` Builds → `Neon High` Cross-Reviews** *(Default for heavy ML/systems/debug)* | Complex training loops, multi-file refactors, tricky bug fixes | 1. `Neon` writes crisp Task Brief + `ASSUMPTIONS.md` → dispatches `Sol` (`codex_node.py run --role code --effort high`, full permissions).<br>2. `Neon` reviews directly (or pings `neon-review` via `swarm`, `gemini-4-neon-high`, `workspace:"inherit"`, read-only review brief) to inspect `git diff`, test coverage, tensor shapes, edge cases, and alignment with `PROPOSAL.md`.<br>3. Blocking bugs found? `Neon` relays exact `file:line` findings back to `Sol` via `codex_node.py resume` (escalating to `xhigh`/`ultra` if stubborn) until `Neon High` signs off! |
-| **2. `Neon High` Builds → `Sol` Audits & Hardens** | Clean new module scaffolds, data utilities, analysis pipelines, rapid prototypes | 1. `Neon` (or `neon-review` via `swarm`, `gemini-4-neon-high`) builds clean, idiomatic code + basic tests.<br>2. `Neon` dispatches `Sol` (`codex_node.py run --role code --effort high`) to audit line-by-line for hidden edge cases, numerical stability, silent broadcasting bugs, and write/run stress tests + patches. |
-| **3. Parallel Split + Mutual Review** | Two disjoint modules / independent scripts in one sprint | 1. `neon-review` (`gemini-4-neon-high`) works in `swarm` `workspace:"share"` (commits to its branch); `Sol` works in `codex_node.py --worktree` (or disjoint directory).<br>2. Once both finish, `Neon High` reviews `Sol`'s diff and `Sol` reviews `Neon High`'s diff.<br>3. `Neon` merges both branches, runs unified tests, kills temporary worktrees, and checkpoints Git! |
+| **1. `Astra (high)` Builds → `Neon High` Reviews (Anti-Defensive Audit)** *(Default for all code)* | All training/eval pipelines, multi-file refactors, simulator harnesses, tricky bug fixes | 1. `Neon` writes crisp Task Brief + `ASSUMPTIONS.md` → dispatches `Astra` (`codex_node.py run --role code`, defaults to `gpt-6.3-astra` `high` `default`, full permissions). Explicitly tell `Astra` to write crisp, direct code without redundant defensive boilerplate.<br>2. `Neon` reviews directly (or pings `neon-review` via `swarm`, `gemini-4-neon-high`, `workspace:"inherit"`) using `scripts/neon-review.txt` on the actual `git diff` + test outputs — reporting correctness/regressions AND a dedicated **「无效防御性代码」** section (`PASS` / `REVISE` / `NEEDS_CONTEXT`).<br>3. Any blocking bug OR unnecessary defensive code? `Neon` relays exact `file:line` findings back to `Astra (high)` via `codex_node.py resume` (staying on `high` `default`, escalating only if truly stuck), re-tests, and `Neon High` re-verifies the revised diff until `PASS`! |
+| **2. `Neon High` Scaffolds → `Astra (high)` Hardens → `Neon High` Re-Checks** | Rapid analysis scripts, data exploration prototypes | 1. `Neon` drafts a clean minimal scaffold.<br>2. `Astra (high)` (`--role code`) audits line-by-line for numerical/edge-case bugs and implements hardened tests.<br>3. `Neon High` re-checks `Astra`'s diff against `scripts/neon-review.txt`. |
+| **3. Parallel Split + Mutual Review** | Two disjoint modules / independent scripts in one sprint | 1. `neon-review` (`gemini-4-neon-high`) works in `swarm` `workspace:"share"`; `Astra (high)` works in `codex_node.py --worktree` (or disjoint directory).<br>2. Once both finish, `Neon High` reviews `Astra`'s diff (`neon-review.txt`) and `Astra` reviews `Neon`'s diff.<br>3. `Neon` merges both branches, runs unified tests, kills temporary worktrees, and checkpoints Git! |
 
-### End-of-Build Cold Silent-Assumption Sweep (`Astra`)
-After all rungs pass and `Sol` ↔ `Neon High` review is clean, run `codex_node.py audit --effort xhigh` (`gpt-6.3-astra`, `read-only`) on the `git diff` + `research/ASSUMPTIONS.md` to catch any undeclared `interface`/`semantic` assumptions (added to `ASSUMPTIONS.md` with `Source: sweep`).
+### End-of-Build Cold Silent-Assumption Sweep (`Astra` `read-only`)
+After all rungs pass and `Astra (high)` ↔ `Neon High` review is `PASS`, run `codex_node.py audit --effort xhigh` (`gpt-6.3-astra`, `read-only`, `default`) on the `git diff` + `research/ASSUMPTIONS.md` to catch any undeclared `interface`/`semantic` assumptions (added to `ASSUMPTIONS.md` with `Source: sweep`).
 
 ---
 
@@ -62,8 +63,8 @@ Launch **M0 (Sanity)** first via **`Terra`** (`codex_node.py run --role exec --e
 If a run crashes:
 - **Environment / Auth / Hardware / Missing Data**: Stop immediately and report the exact blocker (do not rewrite training code to fix missing credentials or dead network!).
 - **Code / Config Bug (Budget: 2 Patches + 2 Clean Reimplements)**:
-  1. **Patch 1**: `Sol` (`high`) diagnoses full traceback/logs and patches.
-  2. **Patch 2**: Escalate `Sol` (`xhigh`/`max`) on the same thread; if unclear, pull `Neon High` or `Astra` (`xhigh`) for a second opinion on root cause before patching.
+  1. **Patch 1**: `Astra` (`--role code`, `high`, `default`) diagnoses full traceback/logs and patches; `Neon High` reviews diff.
+  2. **Patch 2**: Stay on `Astra` (`high` or escalate `xhigh`) on the same thread; if unclear, pull `Neon High` or `Astra` (`ultra` think) for a second opinion on root cause before patching.
   3. **Clean Reimplement 1 & 2**: If 2 patches fail on the same bug, stop layering band-aids — delete ONLY the broken newly-generated script/scaffolding and reimplement cleanly from `PROPOSAL.md` + `EXPERIMENT_PLAN.md`. **Never delete user source code, data, `research/*.md`, or prior results.**
   4. **Exhausted / Identical Failure**: Stop and escalate to the user — 2 identical clean failures usually indicate a plan, data, or environment flaw.
 
