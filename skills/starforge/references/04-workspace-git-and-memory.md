@@ -19,7 +19,7 @@ Run `research_state.py init <project_dir>` for new workspaces (non-destructive).
 │   ├── EXPERIMENT_PLAN.md     # Claim Map -> Experiment Blocks -> Milestones (M0..M3)
 │   ├── EXPERIMENT_INDEX.md    # Compact comparable table of all runs (derived index)
 │   ├── FINDINGS.md            # Chronological insights, negative results, postmortems, decisions
-│   ├── REVIEWS.md             # 4-Thinker battles, Sol-Neon code reviews, Astra audits
+│   ├── REVIEWS.md             # 4-Thinker battles, Astra-Neon code reviews, Astra audits
 │   └── state.json             # Resumable phase state machine (`done` vs `accepted`)
 ├── src/ (or existing code)
 ├── scripts/                   # Clean, parameterized launch/eval/utility scripts

@@ -77,7 +77,7 @@ Skill root (global install): `~/.gemini/config/plugins/codex-collab/skills/starf
          swarm{action:"add", name:"watcher", model:"gemini-4-hydrogen-low", workspace:"inherit", brief:"..."}
          ```
     4. Remember `swarm` board rules:
-       - `post_message`, `read_board`, and `swarm_wait` become available on the turn *after* the first `swarm add` — so put the full first assignment (pointing to local `RESEARCH_STATE.md` / `research/*.md`) in `brief`, launch the Codex counterpart (`Astra` or `Sol`) in parallel on the same turn, and instruct workers to reply `@coordinator [done] ...`.
+       - `post_message`, `read_board`, and `swarm_wait` become available on the turn *after* the first `swarm add` — so put the full first assignment (pointing to local `RESEARCH_STATE.md` / `research/*.md`) in `brief`, launch the Codex counterpart (`Astra`) in parallel on the same turn, and instruct workers to reply `@coordinator [done] ...`.
        - Keep spawned workers alive (`waiting` costs zero tokens!) across multi-round battles or code-fix loops rather than killing and re-adding. Only `kill` when the entire project milestone ends (and land any `workspace:"share"` commits first!).
        - If a worker hits quota exhaustion, switch via `swarm{action:"model", name, model}` and inform the user.
        - On small/quick tasks where spinning up a full swarm is overkill, `Neon` handles the Gemini side directly (or uses lightweight `invoke_subagent`) without forcing swarm overhead.
