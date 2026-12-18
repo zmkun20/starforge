@@ -4,7 +4,7 @@ Use this module for **Track B (implementing an idea / building or fixing code)**
 
 ---
 
-## Part A: Spine-First Implementation & Assumption Ledger (`Neon` Frames First)
+## Part A: Spine-First Implementation & Assumption Ledger (`Carbon High` Frames First)
 
 Before writing code for any non-trivial feature or idea, enforce two invariants:
 
@@ -23,24 +23,24 @@ Before writing code for any non-trivial feature or idea, enforce two invariants:
 
 ### Why Pair `Astra` (`gpt-6.3-astra`, `high`, non-fast) with `Neon High` (Gemini)?
 - **`Astra` (`gpt-6.3-astra`, `high`, standard `service_tier="default"`, NEVER Fast)**: Primary autonomous builder, debugger, and refactorer — excels at clean multi-file implementations, tricky CUDA/PyTorch/simulator bugs, and focused test fixes.
-- **`Neon High` (`gemini-4-neon-high`, main session or dedicated `swarm` reviewer)**: Mandatory independent cross-family code reviewer using [scripts/neon-review.txt](../scripts/neon-review.txt) — checks correctness, regressions, data integrity, test coverage, AND a standalone **「无效防御性代码」 (Unnecessary Defensive Code)** audit.
+- **`Neon High` (`gemini-4-neon-high`, dedicated `swarm` reviewer `neon-review`)**: Mandatory independent cross-family code reviewer using [scripts/neon-review.txt](../scripts/neon-review.txt) — checks correctness, regressions, data integrity, test coverage, AND a standalone **「无效防御性代码」 (Unnecessary Defensive Code)** audit.
 - **Anti-Defensive-Code Guardrail**: GPT models tend to over-add redundant `isinstance`/None/bounds checks, unreachable branches, layered `try/except` blocks that swallow errors or return fake-success fallbacks, and speculative compatibility wrappers/flags. `Neon High` MUST explicitly flag every redundant guard with `file:line`, existing upstream guarantee, minimal removal/merge advice, and verification command (while preserving genuine boundary guards for untrusted inputs, permissions, corrupted files, network, and resource cleanup).
-- **Mutual Restraint**: Neither coder self-approves! Every substantial diff written by `Astra (high)` is reviewed by `Neon High`, fixes go back to `Astra (high)`, and `Neon High` re-verifies the revised diff before `Neon` signs off and commits.
+- **Mutual Restraint**: Neither coder self-approves! Every substantial diff written by `Astra (high)` is reviewed by `Neon High`, fixes go back to `Astra (high)`, and `Neon High` re-verifies the revised diff before `Carbon High` signs off and commits.
 
-### Three Operating Patterns (Chosen by `Neon`)
+### Three Operating Patterns (Chosen by `Carbon High`)
 
 | Pattern | Best For | Workflow |
 | :--- | :--- | :--- |
-| **1. `Astra (high)` Builds → `Neon High` Reviews (Anti-Defensive Audit)** *(Default for all code)* | All training/eval pipelines, multi-file refactors, simulator harnesses, tricky bug fixes | 1. `Neon` writes crisp Task Brief + `ASSUMPTIONS.md` → dispatches `Astra` (`codex_node.py run --role code`, defaults to `gpt-6.3-astra` `high` `default`, full permissions). Explicitly tell `Astra` to write crisp, direct code without redundant defensive boilerplate.<br>2. `Neon` reviews directly (or pings `neon-review` via `swarm`, `gemini-4-neon-high`, `workspace:"inherit"`) using `scripts/neon-review.txt` on the actual `git diff` + test outputs — reporting correctness/regressions AND a dedicated **「无效防御性代码」** section (`PASS` / `REVISE` / `NEEDS_CONTEXT`).<br>3. Any blocking bug OR unnecessary defensive code? `Neon` relays exact `file:line` findings back to `Astra (high)` via `codex_node.py resume` (staying on `high` `default`, escalating only if truly stuck), re-tests, and `Neon High` re-verifies the revised diff until `PASS`! |
-| **2. `Neon High` Scaffolds → `Astra (high)` Hardens → `Neon High` Re-Checks** | Rapid analysis scripts, data exploration prototypes | 1. `Neon` drafts a clean minimal scaffold.<br>2. `Astra (high)` (`--role code`) audits line-by-line for numerical/edge-case bugs and implements hardened tests.<br>3. `Neon High` re-checks `Astra`'s diff against `scripts/neon-review.txt`. |
-| **3. Parallel Split + Mutual Review** | Two disjoint modules / independent scripts in one sprint | 1. `neon-review` (`gemini-4-neon-high`) works in `swarm` `workspace:"share"`; `Astra (high)` works in `codex_node.py --worktree` (or disjoint directory).<br>2. Once both finish, `Neon High` reviews `Astra`'s diff (`neon-review.txt`) and `Astra` reviews `Neon`'s diff.<br>3. `Neon` merges both branches, runs unified tests, kills temporary worktrees, and checkpoints Git! |
+| **1. `Astra (high)` Builds → `Neon High` Reviews (Anti-Defensive Audit)** *(Default for all code)* | All training/eval pipelines, multi-file refactors, simulator harnesses, tricky bug fixes | 1. `Carbon High` writes crisp Task Brief + `ASSUMPTIONS.md` → dispatches `Astra` (`codex_node.py run --role code`, defaults to `gpt-6.3-astra` `high` `default`, full permissions). Explicitly tell `Astra` to write crisp, direct code without redundant defensive boilerplate.<br>2. `Neon High` (`neon-review` via `swarm`, `gemini-4-neon-high`, `workspace:"inherit"`) reviews the actual `git diff` + test outputs using `scripts/neon-review.txt` — reporting correctness/regressions AND a dedicated **「无效防御性代码」** section (`PASS` / `REVISE` / `NEEDS_CONTEXT`).<br>3. Any blocking bug OR unnecessary defensive code? `Carbon High` relays exact `file:line` findings back to `Astra (high)` via `codex_node.py resume` (staying on `high` `default`, escalating only if truly stuck), re-tests, and `Neon High` re-verifies the revised diff until `PASS`! |
+| **2. `Carbon High` Scaffolds → `Astra (high)` Hardens → `Neon High` Re-Checks** | Rapid analysis scripts, data exploration prototypes | 1. `Carbon High` drafts a clean minimal scaffold.<br>2. `Astra (high)` (`--role code`) audits line-by-line for numerical/edge-case bugs and implements hardened tests.<br>3. `Neon High` re-checks `Astra`'s diff against `scripts/neon-review.txt`. |
+| **3. Parallel Split + Mutual Review** | Two disjoint modules / independent scripts in one sprint | 1. `neon-review` (`gemini-4-neon-high`) works in `swarm` `workspace:"share"`; `Astra (high)` works in `codex_node.py --worktree` (or disjoint directory).<br>2. Once both finish, `Neon High` reviews `Astra`'s diff (`neon-review.txt`) and `Astra` reviews `Neon`'s diff.<br>3. `Carbon High` merges both branches, runs unified tests, kills temporary worktrees, and checkpoints Git! |
 
 ### End-of-Build Cold Silent-Assumption Sweep (`Astra` `read-only`)
 After all rungs pass and `Astra (high)` ↔ `Neon High` review is `PASS`, run `codex_node.py audit --effort xhigh` (`gpt-6.3-astra`, `read-only`, `default`) on the `git diff` + `research/ASSUMPTIONS.md` to catch any undeclared `interface`/`semantic` assumptions (added to `ASSUMPTIONS.md` with `Source: sweep`).
 
 ---
 
-## Part C: Claim-Driven Experiment Plan (`Neon` + `Astra`)
+## Part C: Claim-Driven Experiment Plan (`Carbon High` + `Astra`)
 
 Keep `research/EXPERIMENT_PLAN.md` compact (<= 5 core blocks) and strictly claim-driven:
 1. Freeze **Primary Claim (`C1`)**, optional Supporting Claim (`C2`), **Anti-Claims to rule out**, and **Minimum Convincing Evidence**.
@@ -76,4 +76,4 @@ Delegate long training runs, evals, and multi-seed queues to **`Terra`** via `co
   - GPU utilization & VRAM headroom (`nvidia-smi`), no hung/zombie workers
   - Early NaN / Inf / loss divergence / stalled-checkpoint detection
   - Exact raw output JSON/CSV/log paths and measured metrics returned verbatim
-- **`Neon` Chronicler Handoff**: As soon as `Terra` reports back, `Neon` updates `research/EXPERIMENT_INDEX.md`, `RESEARCH_STATE.md`, and `research/FINDINGS.md`, then runs `research_state.py checkpoint`.
+- **`Carbon High` Chronicler Handoff**: As soon as `Terra` reports back, `Carbon High` updates `research/EXPERIMENT_INDEX.md`, `RESEARCH_STATE.md`, and `research/FINDINGS.md`, then runs `research_state.py checkpoint`.

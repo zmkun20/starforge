@@ -1,12 +1,12 @@
 {
   "name": "starforge",
   "displayName": "StarForge",
-  "version": "2.4.0",
-  "description": "Tri-family research & engineering forge uniting Gemini (Neon High conductor/chronicler/anti-defensive code reviewer, Neon-XHigh & Carbon thinkers, Hydrogen Low watcher), Claude Opus 5.5 (ideation, plan locking & twice-daily reviews), and Codex/GPT (Astra ultra non-fast thinker & read-only cold auditor, Astra high non-fast primary coder/debugger, Terra runtime supervisor) with Markdown shared memory, executive-brief digests, and safe Git checkpoints.",
+  "version": "2.5.0",
+  "description": "Tri-family research & engineering forge uniting Gemini (Carbon High main conductor/chronicler/plain-language reporter, Neon High dedicated anti-defensive code reviewer, Neon-XHigh & Carbon thinkers, Hydrogen Low watcher), Claude Opus 5.5 (ideation, plan locking & twice-daily reviews), and Codex/GPT (Astra ultra non-fast thinker & read-only cold auditor, Astra high non-fast primary coder/debugger, Terra runtime supervisor) with Markdown shared memory, plain-language executive digests, and safe Git checkpoints.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "用 StarForge 启动四强三轮思想对撞（Neon-XHigh × Carbon × Opus 5.5 × Astra ultra 非 Fast），定案后交给 Astra 6.3 high 编写代码并由 Neon High 独立复核（含无效防御性代码检查）",
+    "用 StarForge（Carbon High 主控）启动四强三轮思想对撞（Neon-XHigh × Carbon × Opus 5.5 × Astra ultra 非 Fast），定案后交给 Astra 6.3 high 编写代码并由 Neon High 独立复核（含无效防御性代码检查）",
     "用 Astra high 非 Fast（只读）对最近 24 小时 Gemini 主导的任务、Git 提交与原始回执做一次零上下文冷审计",
-    "读 RESEARCH_STATE.md 接续进度，汇总核心实证结论并按简报体整理今日进展后安全提交 Git"
+    "读 RESEARCH_STATE.md 接续进度，用通俗清晰的简报体整理今日核心进展后安全提交 Git"
   ]
 }

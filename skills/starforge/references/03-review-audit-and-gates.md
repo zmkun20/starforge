@@ -31,7 +31,7 @@ Iterate `review → fix → verify → re-review` until accepted or `MAX_ROUNDS 
 2. **Stop Condition (BOTH must hold)**:
    - `Score >= 6/10` **AND** `Verdict ∈ {"ready", "almost"}` → call `phase-accept` and stop!
    - Never stop early on high score + `not ready`; never wrap this loop in a cron/timer!
-3. **Fix & Verify**: `Neon` turns findings into crisp Task Briefs → `Astra (high)` implements fixes → `Neon High` cross-checks the diff (`scripts/neon-review.txt`, including 「无效防御性代码」) → `Terra` (or `Hydrogen-Low` inside AGY) re-runs verification tests → `Neon` logs the round in `research/REVIEWS.md` + `RESEARCH_STATE.md` and runs `research_state.py checkpoint -m "review(round-N): address Astra findings"`.
+3. **Fix & Verify**: `Carbon High` turns findings into crisp Task Briefs → `Astra (high)` implements fixes → `Neon High` cross-checks the diff (`scripts/neon-review.txt`, including 「无效防御性代码」) → `Terra` (or `Hydrogen-Low` inside AGY) re-runs verification tests → `Carbon High` logs the round in `research/REVIEWS.md` + `RESEARCH_STATE.md` and runs `research_state.py checkpoint -m "review(round-N): address Astra findings"`.
 4. Resume the **same** `Astra` thread (`codex_node.py resume`) for the next round.
 
 ---
@@ -40,7 +40,7 @@ Iterate `review → fix → verify → re-review` until accepted or `MAX_ROUNDS 
 
 Run after experiments finish and **before** accepting headline metrics.
 
-1. **`Neon` collects ONLY raw file paths** (eval scripts, result JSON/CSVs, configs, `research/EXPERIMENT_INDEX.md`, `research/FINDINGS.md`). **NEVER summarize, spin, or interpret the files for the auditor.**
+1. **`Carbon High` collects ONLY raw file paths** (eval scripts, result JSON/CSVs, configs, `research/EXPERIMENT_INDEX.md`, `research/FINDINGS.md`). **NEVER summarize, spin, or interpret the files for the auditor.**
 2. Invoke `codex_node.py audit --effort ultra --cwd <project> --file <p1> --file <p2> ...` (`gpt-6.3-astra`, `read-only`) with Checks **A–F**:
    - **A. Ground Truth Provenance**: Real dataset GT / official eval script vs model-derived pseudo-GT (`FAIL` if undeclared synthetic GT).
    - **B. Score Normalization Fraud**: Dividing by model's own max/min/mean or hiding raw scores (`FAIL` if prediction-statistic denominator masks true score).
@@ -48,7 +48,7 @@ Run after experiments finish and **before** accepting headline metrics.
    - **D. Dead Code Detection**: Metric functions defined in eval scripts are actually called and serialized (`WARN` if unused).
    - **E. Scope Honesty**: Wording ("comprehensive", "robust") matches actual tested scenes/datasets/splits/seeds (`WARN` if overstated).
    - **F. Evaluation Type Classification**: Label explicitly as `real_gt` | `synthetic_proxy` | `self_supervised_proxy` | `simulation_only` | `human_eval`.
-3. `Neon` records the full `PASS | WARN | FAIL` verdict + `file:line` evidence in `research/REVIEWS.md`. On `FAIL`: block claim acceptance, fix eval code with `Astra (high)` + `Neon High` review, re-run with `Terra`, and re-audit.
+3. `Carbon High` records the full `PASS | WARN | FAIL` verdict + `file:line` evidence in `research/REVIEWS.md`. On `FAIL`: block claim acceptance, fix eval code with `Astra (high)` + `Neon High` review, re-run with `Terra`, and re-audit.
 
 ---
 
@@ -67,7 +67,7 @@ Pass ONLY claims that cleared Step 1 + raw deltas + baseline provenance + caveat
 - `what_results_support` / `what_results_dont_support` / `missing_evidence`
 - `suggested_claim_revision` / `next_experiments_needed` / `confidence` (`high|medium|low`)
 
-### Step 3: Route Based on Verdict (`Neon` Documents & Decides)
+### Step 3: Route Based on Verdict (`Carbon High` Documents & Decides)
 - **`no`**: Record a blunt postmortem + anti-repeat constraint in `research/FINDINGS.md`, checkpoint Git, and convene `Carbon` × `Astra` to pivot or rethink.
 - **`partial`**: Narrow working claim to supported evidence, log gap in `research/FINDINGS.md`, queue targeted supplementary runs in `research/EXPERIMENT_PLAN.md`.
 - **`yes`**: Record confirmed claim in `research/FINDINGS.md`, mark phase `accepted`, and trigger **Ablation Planning** if component attribution is incomplete.
@@ -80,4 +80,4 @@ Pass ONLY claims that cleared Step 1 + raw deltas + baseline provenance + caveat
    - Priority: (1) Component removal/replacement → (2) Simpler design-choice comparisons → (3) Critical hyperparameter sensitivity.
    - Every ablation specifies `what_it_tests` and `expected_if_component_matters`. List **Unnecessary Ablations to Skip** explicitly.
 2. *(Optional)* **`Carbon` (`High`)** suggests 1–2 creative diagnostic stress tests that reveal *why* the mechanism works or where it breaks.
-3. **`Neon` (`High`)** checks compute budget, prioritizes **config-only ablations first**, schedules execution via `Astra (high)`/`Terra`, and records ALL ablation outcomes (including negative/no-op results!) in `research/EXPERIMENT_INDEX.md` and `research/FINDINGS.md`.
+3. **`Carbon` (`High`, Main Conductor)** checks compute budget, prioritizes **config-only ablations first**, schedules execution via `Astra (high)`/`Terra`, and records ALL ablation outcomes (including negative/no-op results!) in `research/EXPERIMENT_INDEX.md` and `research/FINDINGS.md`.

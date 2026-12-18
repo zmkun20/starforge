@@ -1,6 +1,6 @@
-# Module 04 — `Neon` Chronicler Protocol: Markdown Memory, Prompt Craft, Workspace Hygiene & Safe Git
+# Module 04 — `Carbon High` Chronicler Protocol: Markdown Memory, Prompt Craft, Workspace Hygiene & Safe Git
 
-**`Neon` (`High`)** is StarForge's chief chronicler, prompt engineer, and workspace steward. Clear, human-readable Markdown records + sharp prompts + disciplined Git commits are what let all models (`Neon`, `Carbon`, `Hydrogen`, `Opus 5.5`, `Astra`, `Terra`) work together seamlessly across days and fresh conversations.
+**`Carbon` (`High`, `gemini-4-carbon-high`)** is StarForge's main conductor, chief chronicler, plain-language reporter, prompt engineer, and workspace steward. Clear, human-readable Markdown records + sharp prompts + disciplined Git commits are what let all models (`Carbon`, `Neon`, `Hydrogen`, `Opus 5.5`, `Astra`, `Terra`) work together seamlessly across days and fresh conversations.
 
 ---
 
@@ -10,7 +10,7 @@ Run `research_state.py init <project_dir>` for new workspaces (non-destructive).
 
 ```text
 <project-root>/
-├── RESEARCH_STATE.md          # ★ SINGLE COLD-START ENTRY POINT (<150 lines, owned by Neon)
+├── RESEARCH_STATE.md          # ★ SINGLE COLD-START ENTRY POINT (<150 lines, owned by Carbon High)
 ├── research/
 │   ├── LITERATURE.md          # Verified papers, taxonomy, field gaps (G1, G2, ...)
 │   ├── IDEAS.md               # Candidate ideas, Carbon-Astra verdicts, anti-repeat archive
@@ -30,11 +30,11 @@ Run `research_state.py init <project_dir>` for new workspaces (non-destructive).
 
 ---
 
-## 2. `Neon`'s Prompt-Craft & Task-Brief Standards
+## 2. `Carbon High`'s Prompt-Craft & Task-Brief Standards
 
-One of `Neon`'s highest-leverage jobs is writing **tailored prompts** that play to each model's strengths and restrain its blind spots:
+One of `Carbon High`'s highest-leverage jobs is writing **tailored prompts** that play to each model's strengths and restrain its blind spots:
 
-| Target Model | How `Neon` Tunes the Prompt |
+| Target Model | How `Carbon High` Tunes the Prompt |
 | :--- | :--- |
 | **`Carbon` (Gemini High)** | Encourage bold reframings, minimal-vs-frontier leaps, and conceptual elegance — **plus** require an explicit falsification test and complexity cap so ideas stay grounded. |
 | **`Astra` (GPT-6.3-Astra)** | Demand concrete `file:line` evidence, calibrated verdict limits, and **steelman-before-attack** on `Carbon`'s best ideas so skepticism stays constructive rather than reflexively defensive. |
@@ -69,7 +69,7 @@ Every model reads local disk truth rather than stale chat paraphrases:
 | :--- | :--- |
 | **`Carbon`** (`swarm`) | `RESEARCH_STATE.md`, `research/LITERATURE.md`, `research/IDEAS.md`, `research/PROPOSAL.md` |
 | **`Astra`** (`think`) | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md` (or `LITERATURE.md`) |
-| **`Neon High`** (`swarm` / main) | `RESEARCH_STATE.md`, `research/PROPOSAL.md`, `research/ASSUMPTIONS.md`, target `src/` or `git diff` |
+| **`Neon High`** (`swarm` reviewer) | `RESEARCH_STATE.md`, `research/PROPOSAL.md`, `research/ASSUMPTIONS.md`, target `src/` or `git diff` |
 | **`Hydrogen Low`** (`swarm` watcher) | `RESEARCH_STATE.md`, target log/metric paths |
 | **`Astra` (`code`, `high`)** | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md --context-file research/ASSUMPTIONS.md` |
 | **`Terra`** (`exec`) | `--context-file RESEARCH_STATE.md --context-file research/EXPERIMENT_PLAN.md --context-file research/EXPERIMENT_INDEX.md` |
