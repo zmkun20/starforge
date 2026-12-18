@@ -6,7 +6,7 @@ description: >-
   author; Neon High as dedicated independent anti-defensive code reviewer;
   Neon-XHigh & Carbon High as thinkers; Hydrogen Low as lightweight AGY watcher),
   Claude Opus 5.5 (claude-opus-5-5-high, exclusively for ideation, plan locking &
-  twice-daily periodic reviews), and Codex/GPT (gpt-6.3-astra ultra non-fast as
+  twice-daily periodic reviews), and Codex/GPT (gpt-6.3-astra xhigh non-fast as
   rigorous thinker/auditor; gpt-6.3-astra high non-fast as primary
   coder/debugger/refactorer paired with mandatory Neon High independent diff
   review & anti-defensive-code check; gpt-6.1-terra Fast as runtime supervisor)
@@ -28,7 +28,7 @@ StarForge pairs Gemini's creative breadth, taste, and human-friendly communicati
 
 Skill root (global install): `~/.gemini/config/plugins/codex-collab/skills/starforge/`
 
-- **Codex Bridge**: [scripts/codex_node.py](./scripts/codex_node.py) — Drives `Astra` (`think` ultra non-fast; `code` high non-fast), `Terra` (`exec` Fast), and cold read-only `audit` with adaptive effort up to `ultra`, named session reuse, and `--context-file` disk-first handoff.
+- **Codex Bridge**: [scripts/codex_node.py](./scripts/codex_node.py) — Drives `Astra` (`think` xhigh non-fast; `code` high non-fast), `Terra` (`exec` Fast), and cold read-only `audit` with adaptive effort (ceiling `xhigh`), named session reuse, and `--context-file` disk-first handoff.
 - **Anti-Defensive Code Review Checklist**: [scripts/neon-review.txt](./scripts/neon-review.txt) — Mandatory `Neon High` independent review checklist for every `Astra (high)` diff, with a standalone 「无效防御性代码」 section.
 - **State, Evidence & Safe Git**: [scripts/research_state.py](./scripts/research_state.py) — Non-destructive workspace `init`, resumable `done` vs `accepted` phase state, zero-LLM `check-evidence`, and binary/size-guarded Git `checkpoint`.
 - **Verified Literature Fetcher**: [scripts/lit_fetch.py](./scripts/lit_fetch.py) — Live arXiv / OpenAlex / Semantic Scholar search & paper verification (fall back to `search_web` if external API TLS is blocked).
@@ -47,13 +47,13 @@ Skill root (global install): `~/.gemini/config/plugins/codex-collab/skills/starf
 - **`Carbon` (`High`, `gemini-4-carbon-high`) — Main Conversation Conductor**:
   - Stays in the main session. Owns user communication, **plain, jargon-free Chinese reporting** & HTML daily/weekly digests (**strictly in crisp "下属给领导汇报 — 说人话、零黑话" executive-brief style**: conclusions first, natural everyday Chinese, never dump obscure acronyms/codenames without plain explanation, avoid dumping excessive numbers or bloated tables — keep only the 3–5 verified headline figures that matter for decisions while archiving full tables in Markdown/JSON, and ensure 100% accuracy on every reported number), task framing, **prompt optimization / Task Brief writing**, moderating 4-thinker battles, maintaining `RESEARCH_STATE.md` + `research/*.md`, signing off final diffs, and running Git checkpoints.
 - **`Neon-XHigh` (`gemini-4-neon-xhigh`) + `Carbon` (`gemini-4-carbon-high`) + `Opus` (`claude-opus-5-5-high`) — Thinking Arena Specialists**:
-  - Spawned via native `swarm` (`workspace:"inherit"`) **strictly for idea exploration, architectural trade-off debates, and plan locking** alongside **`Astra` (`gpt-6.3-astra`, strictly `xhigh`→`ultra`!)**:
+  - Spawned via native `swarm` (`workspace:"inherit"`) **strictly for idea exploration, architectural trade-off debates, and plan locking** alongside **`Astra` (`gpt-6.3-astra`, `xhigh` non-fast)**:
     - `neon-xhigh` (`gemini-4-neon-xhigh`): systematic architectural depth & clean synthesis (complements `Carbon`'s divergent exploration).
     - `carbon` (`gemini-4-carbon-high`): bold, creative, divergent mechanisms.
     - `opus` (`claude-opus-5-5-high`): Anthropic frontier theoretical/structural critique — dedicated **exclusively** to ideation & plan locking (never routine coding/monitoring).
 - **`Neon-High` (`gemini-4-neon-high`) Independent Code & Anti-Defensive Review + `Hydrogen` (`gemini-4-hydrogen-low`) Lightweight Watcher**:
   - **Clean-code rule**: All substantive code writing, debugging, and refactoring goes to **`Astra` (`gpt-6.3-astra`, `high`, standard non-fast `service_tier="default"`)** via `codex_node.py --role code`. Every substantive diff MUST then be independently reviewed by **`Neon High` (`gemini-4-neon-high`)** using [scripts/neon-review.txt](./scripts/neon-review.txt) — checking correctness, regressions, data integrity, AND a dedicated **「无效防御性代码」** audit to strip redundant guards, unreachable branches, error-swallowing `try/except` blocks, fake-success fallbacks, and speculative wrappers/abstractions. Fixes go back to `Astra (high)` and `Neon High` re-verifies the revised diff. Use **`Terra`** as primary execution supervisor and **`Hydrogen` (`gemini-4-hydrogen-low`)** for lightweight watching inside Antigravity.
-  - **Explicit authorization**: When running a **Neon-XHigh × Carbon × Opus × Astra (`ultra`) Thinking Battle** or **Astra (`high`) × Neon-High Cross-Review**, **explicitly use Antigravity's native `swarm` tool** to pin exact model IDs:
+  - **Explicit authorization**: When running a **Neon-XHigh × Carbon × Opus × Astra (`xhigh`) Thinking Battle** or **Astra (`high`) × Neon-High Cross-Review**, **explicitly use Antigravity's native `swarm` tool** to pin exact model IDs:
     1. First call `swarm{action:"models", all:true}` to inspect exact available model names and live quota (`gemini-4-neon-xhigh`, `gemini-4-carbon-high`, `claude-opus-5-5-high`, `gemini-4-neon-high`, `gemini-4-hydrogen-low`).
     2. Name the session once: `swarm{action:"title", title:"StarForge: <short goal>"}`.
     3. Spawn ONLY the worker(s) needed for the current phase:
@@ -88,7 +88,7 @@ Every Codex node runs via `scripts/codex_node.py` with full local permissions (`
 
 | Role (`--role`) | Model (`env` override) | Default Effort & Tier | Escalation / Override Policy |
 | :--- | :--- | :--- | :--- |
-| **`Astra`** (`think` / `audit`) | `gpt-6.3-astra` (`CODEX_COLLAB_MODEL_THINK`) | **`ultra`**, **strictly non-fast `service_tier="default"`** | **4-Expert Council reviews (`09:00` & `20:00 BJT`), major battles, and scheduled zero-context `read-only` cold audits (`audit`)**: **`ultra`**, strictly non-fast (`service_tier="default"` — NEVER enable Fast on `Astra`). Can optionally pass `--effort high` for ultra-quick spot checks. |
+| **`Astra`** (`think` / `audit`) | `gpt-6.3-astra` (`CODEX_COLLAB_MODEL_THINK`) | **`xhigh`**, **strictly non-fast `service_tier="default"`** | **4-Expert Council reviews (`09:00` & `20:00 BJT`), major battles, and scheduled zero-context `read-only` cold audits (`audit`)**: **`xhigh`**, strictly non-fast (`service_tier="default"` — NEVER use `ultra` and NEVER enable Fast on `Astra`). Can optionally pass `--effort high` for quick spot checks. |
 | **`Astra`** (`code`) | `gpt-6.3-astra` (`CODEX_COLLAB_MODEL_CODE`) | **`high`**, **standard non-fast `service_tier="default"`** | Default **`high` + `default` (NEVER Fast)** for all implementation, refactoring, debugging, profiling, and review fixes; **every substantive change MUST be independently reviewed by Gemini `Neon High` (`scripts/neon-review.txt`) with a dedicated 「无效防御性代码」 check** before committing or launching GPU jobs. |
 | **`Terra`** (`exec`) | `gpt-6.1-terra` (`CODEX_COLLAB_MODEL_EXEC`) | `medium`, **Fast `service_tier="priority"`** | `low`: quick checks, status, metric extraction.<br>`medium`: sanity runs, test suites, single-run monitoring.<br>`high`+: multi-seed queues, OOM/NaN recovery loops. |
 
@@ -106,9 +106,9 @@ Every Codex node runs via `scripts/codex_node.py` with full local permissions (`
 
 | User Request Shape | Track & Active Pairing | Load Reference(s) |
 | :--- | :--- | :--- |
-| **"Explore direction / find ideas / design method / check novelty"** | **Track A — 4-Thinker Multi-Round Thinking Arena**: `Carbon High` grounds & frames → **Default 3-Round All-vs-All Battle** (`Neon-XHigh` × `Carbon` × `Opus 5.5` × `Astra xhigh+`: R1 independent → R2 each critiques the other 3 & revises own plan → R3 final convergence; more rounds if needed) → `Astra` novelty check → `Carbon High` writes `PROPOSAL.md` + `EXPERIMENT_PLAN.md` + Git checkpoint | `01-ideation-and-battle.md`, `04-workspace-git-and-memory.md` |
-| **"Implement idea / build feature / refactor / debug"** | **Track B — Coding Forge (GPT-Astra `high` Non-Fast × Neon-High Anti-Defensive Review)**: `Carbon High` freezes `ASSUMPTIONS.md` & optimizes Task Brief → **`Astra` (`high`, non-fast `default`) primary coding/debug** + mandatory **`Neon High` (`gemini-4-neon-high`)** independent diff review (`scripts/neon-review.txt`, including standalone **无效防御性代码** check) → fixes return to `Astra (high)` & `Neon High` re-checks revised diff (Spine `F0` → rungs `F1..Fn`) → `Astra (high/ultra, non-fast)` cold Silent-Assumption Sweep → `Carbon High` verifies & checkpoints Git | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
-| **"Run experiments / monitor GPU / complete ablations / verify claims"** | **Track C — Watchtower, Periodic Gemini Cold-Audit, Twice-Daily 4-Expert Reviews & Evidence Gate**: **`Terra`** (and **`Hydrogen-Low`** when watching inside AGY) supervises sanity + full runs (`Astra high non-fast` auto-debug if crashed, verified by `Neon High`) → **Scheduled Daily Zero-Context Cold Audit of Gemini-Led Tasks** (`19:30 BJT`: `Astra ultra`, non-fast, `read-only` verifies recent Gemini commits, raw JSON numbers, cleanups/deletions, and resumes) → **Twice-Daily Periodic 4-Expert Result Reviews** (before both Morning `09:00` and Evening `20:00 BJT` reports + every major milestone: `Neon-XHigh × Carbon × Opus 5.5 × Astra ultra non-fast` inspect raw curves/metrics & steer priorities/stop-losses) → `check-evidence` pre-check → **`Astra`** cold Experiment Integrity Audit (`high` routine / `ultra` submission, non-fast, `read-only`) + Result-to-Claim → **`Carbon High`** updates `EXPERIMENT_INDEX.md` / `FINDINGS.md` + Git checkpoint | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
+| **"Explore direction / find ideas / design method / check novelty"** | **Track A — 4-Thinker Multi-Round Thinking Arena**: `Carbon High` grounds & frames → **Default 3-Round All-vs-All Battle** (`Neon-XHigh` × `Carbon` × `Opus 5.5` × `Astra xhigh`: R1 independent → R2 each critiques the other 3 & revises own plan → R3 final convergence; more rounds if needed) → `Astra` novelty check → `Carbon High` writes `PROPOSAL.md` + `EXPERIMENT_PLAN.md` + Git checkpoint | `01-ideation-and-battle.md`, `04-workspace-git-and-memory.md` |
+| **"Implement idea / build feature / refactor / debug"** | **Track B — Coding Forge (GPT-Astra `high` Non-Fast × Neon-High Anti-Defensive Review)**: `Carbon High` freezes `ASSUMPTIONS.md` & optimizes Task Brief → **`Astra` (`high`, non-fast `default`) primary coding/debug** + mandatory **`Neon High` (`gemini-4-neon-high`)** independent diff review (`scripts/neon-review.txt`, including standalone **无效防御性代码** check) → fixes return to `Astra (high)` & `Neon High` re-checks revised diff (Spine `F0` → rungs `F1..Fn`) → `Astra (high/xhigh, non-fast)` cold Silent-Assumption Sweep → `Carbon High` verifies & checkpoints Git | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
+| **"Run experiments / monitor GPU / complete ablations / verify claims"** | **Track C — Watchtower, Periodic Gemini Cold-Audit, Twice-Daily 4-Expert Reviews & Evidence Gate**: **`Terra`** (and **`Hydrogen-Low`** when watching inside AGY) supervises sanity + full runs (`Astra high non-fast` auto-debug if crashed, verified by `Neon High`) → **Scheduled Daily Zero-Context Cold Audit of Gemini-Led Tasks** (`19:30 BJT`: `Astra xhigh`, non-fast, `read-only` verifies recent Gemini commits, raw JSON numbers, cleanups/deletions, and resumes) → **Twice-Daily Periodic 4-Expert Result Reviews** (before both Morning `09:00` and Evening `20:00 BJT` reports + every major milestone: `Neon-XHigh × Carbon × Opus 5.5 × Astra xhigh non-fast` inspect raw curves/metrics & steer priorities/stop-losses) → `check-evidence` pre-check → **`Astra`** cold Experiment Integrity Audit (`high` routine / `xhigh` submission, non-fast, `read-only`) + Result-to-Claim → **`Carbon High`** updates `EXPERIMENT_INDEX.md` / `FINDINGS.md` + Git checkpoint | `02-coding-forge-and-experiments.md`, `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
 | **"Audit / iteratively polish an existing codebase or research repo"** | **Track D — Multi-Round Review Loop**: `Astra` (`hard`/`nightmare`) + `Neon-High` review (`scripts/neon-review.txt`) → `Astra (high)` fix → `Neon-High` re-checks revised diff → `Terra` verifies → `Carbon High` logs `REVIEWS.md` & checkpoints Git | `03-review-audit-and-gates.md`, `04-workspace-git-and-memory.md` |
 | **"Resume / review history / craft better prompts / avoid repeating ideas"** | **Track E — `Carbon High` Synthesis & Prompt Craft**: `Carbon High` reads `RESEARCH_STATE.md` + `EXPERIMENT_INDEX.md` + `FINDINGS.md`, compares competing hypotheses with counter-evidence, refines prompts/briefs, and queues the next approved step | `04-workspace-git-and-memory.md` |
 
@@ -130,7 +130,7 @@ python3 "$STATE_TOOL" phase-status /path/to/project
 python3 "$LIT_TOOL" arxiv "query" --limit 8
 python3 "$LIT_TOOL" verify --arxiv 2406.04329
 
-# Astra (think) — debate / critique (defaults to ultra, non-fast service_tier="default")
+# Astra (think) — debate / critique (defaults to xhigh, non-fast service_tier="default")
 python3 "$CODEX_NODE" run --role think --name battle-01 \
   --cwd /path/to/project --context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md <<'EOF'
 ...
@@ -150,7 +150,7 @@ python3 "$CODEX_NODE" run --role exec --effort medium --name watch-m1 \
 EOF
 
 # Astra cold read-only audit (paths only, no executor summary)
-python3 "$CODEX_NODE" audit --effort ultra --cwd /path/to/project \
+python3 "$CODEX_NODE" audit --effort xhigh --cwd /path/to/project \
   --file scripts/eval.py --file outputs/metrics.json --file research/EXPERIMENT_INDEX.md <<'EOF'
 Run Experiment Integrity Audit A-F. Report PASS/WARN/FAIL with file:line evidence.
 EOF

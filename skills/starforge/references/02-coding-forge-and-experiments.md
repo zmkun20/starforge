@@ -64,7 +64,7 @@ If a run crashes:
 - **Environment / Auth / Hardware / Missing Data**: Stop immediately and report the exact blocker (do not rewrite training code to fix missing credentials or dead network!).
 - **Code / Config Bug (Budget: 2 Patches + 2 Clean Reimplements)**:
   1. **Patch 1**: `Astra` (`--role code`, `high`, `default`) diagnoses full traceback/logs and patches; `Neon High` reviews diff.
-  2. **Patch 2**: Stay on `Astra` (`high` or escalate `xhigh`) on the same thread; if unclear, pull `Neon High` or `Astra` (`ultra` think) for a second opinion on root cause before patching.
+  2. **Patch 2**: Stay on `Astra` (`high` or escalate `xhigh`) on the same thread; if unclear, pull `Neon High` or `Astra` (`xhigh` think) for a second opinion on root cause before patching.
   3. **Clean Reimplement 1 & 2**: If 2 patches fail on the same bug, stop layering band-aids — delete ONLY the broken newly-generated script/scaffolding and reimplement cleanly from `PROPOSAL.md` + `EXPERIMENT_PLAN.md`. **Never delete user source code, data, `research/*.md`, or prior results.**
   4. **Exhausted / Identical Failure**: Stop and escalate to the user — 2 identical clean failures usually indicate a plan, data, or environment flaw.
 

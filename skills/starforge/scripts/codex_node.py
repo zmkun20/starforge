@@ -4,8 +4,8 @@ Antigravity x Codex Research Bridge (codex_node.py).
 
 Zero external dependencies (Python 3.8+ standard library only).
 Provides:
-- Role-based routing: think (gpt-6.3-astra ultra), code (gpt-6.3-astra high), exec (gpt-6.1-terra)
-- Difficulty-adaptive reasoning effort up to `ultra`
+- Role-based routing: think (gpt-6.3-astra xhigh), code (gpt-6.3-astra high), exec (gpt-6.1-terra)
+- Difficulty-adaptive reasoning effort (default ceiling `xhigh`)
 - Full local permissions by default for execution, read-only for independent `audit`
 - Disk-first `--context-file` / `--file` handoff so Codex reads real local files
 - Concurrent-safe stateful session registry with human-friendly aliases
@@ -28,9 +28,9 @@ from typing import Any, Dict, List, Optional, Tuple
 ROLE_DEFAULTS: Dict[str, Dict[str, str]] = {
     "think": {
         "model": os.environ.get("CODEX_COLLAB_MODEL_THINK", "gpt-6.3-astra"),
-        "effort": os.environ.get("CODEX_COLLAB_EFFORT_THINK", "ultra"),
+        "effort": os.environ.get("CODEX_COLLAB_EFFORT_THINK", "xhigh"),
         "service_tier": os.environ.get("CODEX_COLLAB_TIER_THINK", "default"),
-        "description": "Deep thinking, 4-expert council reviews, architecture/method refinement, novelty/claim judgment, adversarial review (ultra, non-fast)",
+        "description": "Deep thinking, 4-expert council reviews, architecture/method refinement, novelty/claim judgment, adversarial review (xhigh, non-fast)",
     },
     "code": {
         "model": os.environ.get("CODEX_COLLAB_MODEL_CODE", "gpt-6.3-astra"),
@@ -641,7 +641,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def cmd_audit(args: argparse.Namespace) -> int:
-    """Cold independent read-only audit/review (defaults to Astra ultra, non-fast, read-only)."""
+    """Cold independent read-only audit/review (defaults to Astra xhigh, non-fast, read-only)."""
     codex_bin = find_codex_bin()
     cwd = str(Path(args.cwd).expanduser().resolve())
     role, model, effort, service_tier = resolve_model_and_effort(
@@ -919,7 +919,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("-i", "--image", action="append", default=[], help="Attach image (repeatable)")
     p_run.set_defaults(func=cmd_run)
 
-    p_aud = sub.add_parser("audit", help="Cold independent read-only audit/review (Astra ultra, read-only)")
+    p_aud = sub.add_parser("audit", help="Cold independent read-only audit/review (Astra xhigh, read-only)")
     add_shared_args(p_aud, default_role="think", default_cwd=os.getcwd(), include_sandbox=False, include_worktree=False)
     p_aud.add_argument("--file", action="append", default=[], help="Target artifact/code path to audit (repeatable)")
     p_aud.add_argument("-i", "--image", action="append", default=[], help="Attach image (repeatable)")

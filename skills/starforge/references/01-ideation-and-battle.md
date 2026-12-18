@@ -1,10 +1,10 @@
-# Module 01 — Verified Survey & the 4-Thinker (`Neon-XHigh` × `Carbon` × `Opus 5.5` × `Astra xhigh+`) Thinking Battle
+# Module 01 — Verified Survey & the 4-Thinker (`Neon-XHigh` × `Carbon` × `Opus 5.5` × `Astra xhigh`) Thinking Battle
 
 Use this module for **Track A**: direction exploration, idea generation, calibrated novelty checking, and method refinement — led by **`Carbon (High)` (Conductor)** moderating a live Tri-Family 4-Thinker council:
 - **`Neon-XHigh`** (`gemini-4-neon-xhigh`): Systematic architectural depth, mathematical clarity, and base-model elegance.
 - **`Carbon`** (`gemini-4-carbon-high`): Expansive, divergent, bold mechanisms and conceptual reframing.
 - **`Opus 5.5`** (`claude-opus-5-5-high`, **ideation & plan locking ONLY**): Frontier Anthropic structural/statistical critique and clean experimental design (never wasted on routine coding or monitoring).
-- **`Astra`** (`gpt-6.3-astra`, **strictly `xhigh` → `ultra` minimum**): Brutal rigor, code-grounded feasibility stress-tests, novelty check, and cold `read-only` audits.
+- **`Astra`** (`gpt-6.3-astra`, **`xhigh` non-fast — NEVER `ultra`**): Brutal rigor, code-grounded feasibility stress-tests, novelty check, and cold `read-only` audits.
 
 ---
 
@@ -34,7 +34,7 @@ Never cite a paper title, author, venue, year, or arXiv ID from memory.
 - **`Neon-XHigh`** (`gemini-4-neon-xhigh`): Systematic architectural depth, clean base-model simplicity, rigorous quantitative breakdowns.
 - **`Carbon`** (`gemini-4-carbon-high`): Expansive, creative, divergent mechanisms and fresh scientific angles.
 - **`Opus 5.5`** (`claude-opus-5-5-high`, **ideation, plan locking & periodic strategy reviews ONLY**): Frontier structural/statistical rigor, experimental design clarity, and mechanism-first framing.
-- **`Astra`** (`gpt-6.3-astra`, **strictly `xhigh` → `ultra` minimum**): Brutal code-grounded skepticism, catching hidden confounds, prior-art overlap, and paper-claim gaps.
+- **`Astra`** (`gpt-6.3-astra`, **`xhigh` non-fast — NEVER `ultra`**): Brutal code-grounded skepticism, catching hidden confounds, prior-art overlap, and paper-claim gaps.
 - **`Carbon` (`High`, Main Coordinator)**: Moderates the arena (and spawns a fresh-context `carbon` worker or contributes directly), packages cross-round summaries cleanly, decides whether 3 rounds suffice or 4+ rounds are needed, synthesizes the final **ADOPT / GATE / DROP** plan, and reports to the user in plain, jargon-free language.
 
 ### Standard 3-Round Protocol Before Launching Major Directions (Expandable to 4+ Rounds by `Carbon High`)
@@ -59,7 +59,7 @@ Never cite a paper title, author, venue, year, or arXiv ID from memory.
 
 ## Phase 2.5: Periodic 4-Expert Result Review & Retrospective Cadence (Mandatory During Long-Horizon Campaigns!)
 
-A research campaign MUST NOT go blind after Round 3 plan locking. The 4-Thinker Council (`Neon-XHigh × Carbon × Opus 5.5 × Astra xhigh+`) MUST be reconvened periodically to inspect fresh experimental evidence:
+A research campaign MUST NOT go blind after Round 3 plan locking. The 4-Thinker Council (`Neon-XHigh × Carbon × Opus 5.5 × Astra xhigh`) MUST be reconvened periodically to inspect fresh experimental evidence:
 1. **Event-Driven Milestones**: Immediately after every major batch of results lands (e.g., completed 75k ablation batch, full Unseen500/Seen1000 eval, major diagnostic wave, or unexpected regression/anomaly).
 2. **Time-Driven Cadence**: At least **every 24–48 hours** during active multi-day training/ablation waves, plus a deeper **Weekly Retrospective** (aligned with the Sunday Weekly Rollup).
 3. **Structured 1–2 Round Review**:

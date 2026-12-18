@@ -9,7 +9,7 @@ Use this module whenever judging quality, auditing experiment honesty, deciding 
 | Layer | Models | Allowed | Forbidden |
 | :--- | :--- | :--- | :--- |
 | **Execution / Fan-Out** | `Astra (code)`, `Terra`, `Hydrogen-Low` (AGY watcher), Antigravity `research` subagents | Propose candidates, write code, run experiments, collect raw logs, mechanically deduplicate | Self-acquitting a phase as `accepted`, judging own experiment integrity |
-| **Acceptance Jury** | Cold cross-family **`Astra`** (`gpt-6.3-astra`, `xhigh`/`ultra`, `read-only`), cross-family **`Astra (high)` ↔ `Neon High`** code peer-review (`neon-review.txt`), **OR** deterministic verifiers (`pytest`, `research_state.py check-evidence`) | Render novelty verdicts, review scores, integrity rulings (A–F), result-to-claim verdicts | Mutating the repo during an audit |
+| **Acceptance Jury** | Cold cross-family **`Astra`** (`gpt-6.3-astra`, `high`/`xhigh`, `read-only`), cross-family **`Astra (high)` ↔ `Neon High`** code peer-review (`neon-review.txt`), **OR** deterministic verifiers (`pytest`, `research_state.py check-evidence`) | Render novelty verdicts, review scores, integrity rulings (A–F), result-to-claim verdicts | Mutating the repo during an audit |
 
 **`done` ≠ `accepted`**:
 - `research_state.py phase-set ... done` marks execution complete.
@@ -24,10 +24,10 @@ Iterate `review → fix → verify → re-review` until accepted or `MAX_ROUNDS 
 ### Three Rigor Modes
 - **`medium`**: Pass `RESEARCH_STATE.md` + key artifact paths to `Astra` (`think`, `xhigh`).
 - **`hard` (default for active research)**: Cumulative **Reviewer Memory** (tracked in `research/REVIEWS.md`) + **Debate Protocol** (`Neon` / `Carbon` may rebut questionable findings with concrete file/metric evidence; `Astra` rules on the same thread).
-- **`nightmare` (high-stakes milestone gate)**: Cold `codex_node.py audit --effort ultra` (`read-only`) — `Astra` reads the repo directly with zero executor narrative and verifies code + raw results against every claim.
+- **`nightmare` (high-stakes milestone gate)**: Cold `codex_node.py audit --effort xhigh` (`read-only`) — `Astra` reads the repo directly with zero executor narrative and verifies code + raw results against every claim.
 
 ### Loop Execution
-1. **Review**: `Astra` (`xhigh` or `ultra`, `read-only`) scores `1–10`, emits `Verdict ∈ {ready, almost, not ready}`, and lists `CRITICAL / MAJOR / MINOR` findings with `file:line`. (Optionally pair with `Neon High` on architecture/readability checks.)
+1. **Review**: `Astra` (`high` or `xhigh`, `read-only`) scores `1–10`, emits `Verdict ∈ {ready, almost, not ready}`, and lists `CRITICAL / MAJOR / MINOR` findings with `file:line`. (Optionally pair with `Neon High` on architecture/readability checks.)
 2. **Stop Condition (BOTH must hold)**:
    - `Score >= 6/10` **AND** `Verdict ∈ {"ready", "almost"}` → call `phase-accept` and stop!
    - Never stop early on high score + `not ready`; never wrap this loop in a cron/timer!
@@ -41,7 +41,7 @@ Iterate `review → fix → verify → re-review` until accepted or `MAX_ROUNDS 
 Run after experiments finish and **before** accepting headline metrics.
 
 1. **`Carbon High` collects ONLY raw file paths** (eval scripts, result JSON/CSVs, configs, `research/EXPERIMENT_INDEX.md`, `research/FINDINGS.md`). **NEVER summarize, spin, or interpret the files for the auditor.**
-2. Invoke `codex_node.py audit --effort ultra --cwd <project> --file <p1> --file <p2> ...` (`gpt-6.3-astra`, `read-only`) with Checks **A–F**:
+2. Invoke `codex_node.py audit --effort xhigh --cwd <project> --file <p1> --file <p2> ...` (`gpt-6.3-astra`, `read-only`) with Checks **A–F**:
    - **A. Ground Truth Provenance**: Real dataset GT / official eval script vs model-derived pseudo-GT (`FAIL` if undeclared synthetic GT).
    - **B. Score Normalization Fraud**: Dividing by model's own max/min/mean or hiding raw scores (`FAIL` if prediction-statistic denominator masks true score).
    - **C. Result File Existence & Number Fidelity**: Every claimed number exists at the exact path, matches the metric key, and comes from a `DONE`/`FINAL` run (`FAIL` on missing files or mismatches).
@@ -61,8 +61,8 @@ python3 "$STATE_TOOL" check-evidence /path/to/project --claims research/claims_c
 ```
 Any `path_missing` or `value_not_found` item is **immediately rejected** (`claim_supported: no`, `evidence_not_found`) without wasting an `Astra` call.
 
-### Step 2: Cross-Model Claim Ruling (`Astra` `xhigh`/`ultra`, `read-only`)
-Pass ONLY claims that cleared Step 1 + raw deltas + baseline provenance + caveats + `research/EXPERIMENT_INDEX.md` to `codex_node.py audit --effort ultra`. Require:
+### Step 2: Cross-Model Claim Ruling (`Astra` `xhigh`, `read-only`)
+Pass ONLY claims that cleared Step 1 + raw deltas + baseline provenance + caveats + `research/EXPERIMENT_INDEX.md` to `codex_node.py audit --effort xhigh`. Require:
 - `claim_supported`: `yes` | `partial` | `no`
 - `what_results_support` / `what_results_dont_support` / `missing_evidence`
 - `suggested_claim_revision` / `next_experiments_needed` / `confidence` (`high|medium|low`)
