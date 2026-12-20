@@ -1,8 +1,8 @@
 # StarForge — Tri-Family Research & Engineering Plugin
 
-**Gemini (`Neon` · `Carbon` · `Hydrogen`) × Claude (`Opus 5.5`) × GPT/Codex (`Astra` · `Terra`)**
+**Gemini (`Neon` · `Carbon` · `Helium XHigh`) × Claude (`Opus 5.5`) × GPT/Codex (`Astra` · `Terra`)**
 
-A compact, self-contained, zero-dependency Antigravity plugin & skill (`starforge`) uniting **Gemini**, **Claude Opus 5.5**, and **Codex/GPT** with ARIS's long-horizon scientific discipline — all recorded in clean **Markdown** with safe Git checkpointing, executive-brief digests, and scheduled independent cold audits.
+A compact, self-contained, zero-dependency Antigravity plugin & skill (`starforge`) uniting **Gemini**, **Claude Opus 5.5**, and **Codex/GPT** with ARIS's long-horizon scientific discipline — all recorded in clean **Markdown** with Helium-gated session continuity, safe Git checkpointing, executive-brief digests, and scheduled independent cold audits.
 
 ## Tri-Family Division of Labor & Quota-Optimal Routing
 
@@ -11,15 +11,15 @@ A compact, self-contained, zero-dependency Antigravity plugin & skill (`starforg
 | **Conductor, Chronicler & Prompt Architect** | **Gemini `Carbon`** (`gemini-4-carbon-high`) | `High` (main chat) | Global orchestration, prompt crafting, moderating 4-thinker debates, Markdown docs, final sign-off, Git checkpoints, and plain-language jargon-free executive digests |
 | **Thinking Arena (4-Thinker Tri-Family Council)** | **`Neon-XHigh`** × **`Carbon`** × **`Opus 5.5`** × **`Astra`** (`gpt-6.3-astra`) | `Opus`/`Carbon`/`Neon-XHigh` + `Astra` **`xhigh` non-fast (`service_tier="default"`)** | 3-round all-vs-all ideation, twice-daily periodic result reviews (`09:00` / `20:00` before digests), and scheduled zero-context `read-only` cold audits of Gemini-led tasks (NEVER `ultra`, NEVER Fast on `Astra`) |
 | **Coding Forge (GPT-Astra `high` Non-Fast × Neon High Anti-Defensive Review)** | **GPT `Astra`** (`gpt-6.3-astra`) × **Gemini `Neon`** (`gemini-4-neon-high`) | `Astra` **`high` non-fast (`default`)** × `Neon` `High` | `Astra high` primary coding/debugging/refactoring + mandatory **`Neon High`** independent diff verification with dedicated **「无效防御性代码」** check (`scripts/neon-review.txt`) |
-| **Watchtower & Light Supervision** | **GPT `Terra`** (`gpt-6.1-terra`) + **Gemini `Hydrogen`** (`gemini-4-hydrogen-low`) | `Terra` Fast `priority` (`Low`/`Med`/`High`) + `Hydrogen Low` | `Terra` supervises training/eval queues, GPU/VRAM/NaN checks, raw metric collection; `Hydrogen Low` handles lightweight AGY-side watching |
+| **Watchtower & Session-Continuity Gate** | **GPT `Terra`** (`gpt-6.1-terra`) + **Gemini `Helium XHigh`** (`gemini-helium-xhigh`) | `Terra` Fast `priority` (`Low`/`Med`/`High`) + **`Helium XHigh`** | `Terra` supervises training/eval queues, GPU/VRAM/NaN checks, raw metric collection; **`Helium XHigh`** replaces `Hydrogen` for AGY-side watching **AND** gates `codex` CLI / `agy` CLI session reuse (`RESUME` vs `FORK` vs `FRESH`, balancing context gain against cognitive inertia) |
 
-## Key Updates (v2.5.0)
+## Key Updates (v2.6.0)
 
-- **Carbon High Main Conductor & Plain-Language Reporting**: Switched StarForge's main conversation conductor, chronicler, and prompt architect from `Neon High` to **`Gemini Carbon` (`High`, `gemini-4-carbon-high`)**, enforcing plain, jargon-free everyday Chinese reporting while keeping **`Neon High` (`gemini-4-neon-high`)** as the dedicated independent anti-defensive code reviewer (`scripts/neon-review.txt`) for `Astra 6.3 high`.
-- **Astra-6.3-High Coder × Neon High Anti-Defensive Review**: `code` role defaults to **`gpt-6.3-astra` (`high`, standard non-fast `service_tier="default"`)**, paired with mandatory **`Neon High`** independent diff review (`scripts/neon-review.txt`) featuring a dedicated **「无效防御性代码」** checklist to eliminate bloated redundant guards, error-swallowing `try/except` blocks, fake-success fallbacks, and speculative wrappers.
-- **Tri-Family Frontier Routing (`codex_node.py --service-tier`)**: Explicit `service_tier` support (`default` non-fast vs `priority` Fast vs `flex`) — `Astra` defaults to **`xhigh` + `default` (strictly non-fast, token-efficient ceiling)** for 4-expert councils, battles, and cold audits, and **`high` + `default` (non-fast)** for coding/debugging; `Terra` defaults to `medium` + `priority` (Fast) for supervision.
-- **Scheduled Zero-Context Cold Audit of Gemini-Led Tasks**: Built-in daily `Astra (xhigh, non-fast, read-only)` audit verifying recent Git commits, reported metrics vs raw JSON receipts, cleanup hygiene, training resumes, and GPU quota compliance.
-- **Twice-Daily Council & Executive-Brief Digest Discipline**: Structured 4-expert result reviews before Morning/Evening reports, crisp plain-language subordinate-to-leader digests (3–5 verified headline figures, zero internal codenames, no bloated tables).
+- **`Helium XHigh` (`gemini-helium-xhigh`) Watchtower & Session-Continuity Gate (`scripts/session_gate.py`)**: Replaced `Hydrogen` across all AGY-side supervision duties with **`Gemini Helium` (`XHigh`, `gemini-helium-xhigh`)**, and added a pre-dispatch **Session-Continuity Gate** (`@helium` on `swarm` or `session_gate.py decide` + stateful `session_gate.py agy-exec`) so `codex` CLI and `agy` CLI no longer blindly open fresh conversations on every call (losing valuable multi-turn context) nor blindly resume stale threads when history creates cognitive inertia / confirmation bias.
+- **Carbon High Main Conductor & Plain-Language Reporting**: Main conversation conductor, chronicler, and prompt architect runs on **`Gemini Carbon` (`High`, `gemini-4-carbon-high`)**, enforcing plain, jargon-free everyday Chinese reporting while keeping **`Neon High` (`gemini-4-neon-high`)** as the dedicated independent anti-defensive code reviewer (`scripts/neon-review.txt`) for `Astra 6.3 high`.
+- **Astra-6.3-High Coder × Neon High Anti-Defensive Review**: `code` role defaults to **`gpt-6.3-astra` (`high`, standard non-fast `service_tier="default"`)**, paired with mandatory **`Neon High`** independent diff review (`scripts/neon-review.txt`) featuring a dedicated **「无效防御性代码」** checklist.
+- **Tri-Family Frontier Routing (`codex_node.py --service-tier`)**: `Astra` defaults to **`xhigh` + `default` (strictly non-fast)** for 4-expert councils, battles, and cold audits, and **`high` + `default` (non-fast)** for coding/debugging; `Terra` defaults to `medium` + `priority` (Fast) for supervision.
+- **Scheduled Zero-Context Cold Audit & Twice-Daily Councils**: Daily `Astra (xhigh, non-fast, read-only, mandatory FRESH)` cold audit + twice-daily 4-expert reviews before Morning (`09:00 BJT`) and Evening (`20:00 BJT`) briefings.
 
 ## Layout
 
@@ -29,6 +29,8 @@ codex-collab/ (shareable as starforge/)
 ├── README.md
 ├── assets/logo.svg
 ├── rules/AGENTS.md
+├── tests/
+│   └── test_session_gate.py
 └── skills/starforge/
     ├── SKILL.md
     ├── references/
@@ -38,6 +40,7 @@ codex-collab/ (shareable as starforge/)
     │   └── 04-workspace-git-and-memory.md
     └── scripts/
         ├── codex_node.py
+        ├── session_gate.py
         ├── neon-review.txt
         ├── research_state.py
         └── lit_fetch.py
@@ -45,6 +48,6 @@ codex-collab/ (shareable as starforge/)
 
 ## Installation & Sharing
 
-- **Global Plugin (Recommended)**: Copy this folder to `~/.gemini/config/plugins/starforge/` (or keep under `~/.gemini/config/plugins/codex-collab/`). Requires local authenticated `codex` CLI and Python 3.8+.
+- **Global Plugin (Recommended)**: Copy this folder to `~/.gemini/config/plugins/starforge/` (or keep under `~/.gemini/config/plugins/codex-collab/`). Requires local authenticated `codex` & `agy` CLIs and Python 3.8+.
 - **Standalone Skill**: Copy `skills/starforge/` into `<project>/.agents/skills/starforge/` or `~/.gemini/config/skills/starforge/`.
-- **Custom Model Overrides**: `CODEX_COLLAB_MODEL_THINK`, `CODEX_COLLAB_MODEL_CODE`, `CODEX_COLLAB_MODEL_EXEC`, `CODEX_BIN`.
+- **Custom Model Overrides**: `CODEX_COLLAB_MODEL_THINK`, `CODEX_COLLAB_MODEL_CODE`, `CODEX_COLLAB_MODEL_EXEC`, `STARFORGE_GATE_MODEL`, `CODEX_BIN`, `AGY_BIN`.

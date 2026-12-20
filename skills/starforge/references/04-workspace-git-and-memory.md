@@ -1,6 +1,6 @@
 # Module 04 — `Carbon High` Chronicler Protocol: Markdown Memory, Prompt Craft, Workspace Hygiene & Safe Git
 
-**`Carbon` (`High`, `gemini-4-carbon-high`)** is StarForge's main conductor, chief chronicler, plain-language reporter, prompt engineer, and workspace steward. Clear, human-readable Markdown records + sharp prompts + disciplined Git commits are what let all models (`Carbon`, `Neon`, `Hydrogen`, `Opus 5.5`, `Astra`, `Terra`) work together seamlessly across days and fresh conversations.
+**`Carbon` (`High`, `gemini-4-carbon-high`)** is StarForge's main conductor, chief chronicler, plain-language reporter, prompt engineer, and workspace steward. Clear, human-readable Markdown records + sharp prompts + Helium-gated session continuity + disciplined Git commits are what let all models (`Carbon`, `Neon`, `Helium XHigh`, `Opus 5.5`, `Astra`, `Terra`) work together seamlessly across days and conversations.
 
 ---
 
@@ -39,7 +39,7 @@ One of `Carbon High`'s highest-leverage jobs is writing **tailored prompts** tha
 | **`Carbon` (Gemini High)** | Encourage bold reframings, minimal-vs-frontier leaps, and conceptual elegance — **plus** require an explicit falsification test and complexity cap so ideas stay grounded. |
 | **`Astra` (GPT-6.3-Astra)** | Demand concrete `file:line` evidence, calibrated verdict limits, and **steelman-before-attack** on `Carbon`'s best ideas so skepticism stays constructive rather than reflexively defensive. |
 | **`Neon High` (Gemini Reviewer)** | Provide clear architectural boundaries, clean interface contracts, and run `scripts/neon-review.txt` on `Astra (high)`'s actual diff — explicitly auditing correctness AND 「无效防御性代码」. |
-| **`Hydrogen Low` (AGY Watcher)** | Use for lightweight Antigravity-side polling, log checks, and status verification (replaces retired `3.8 Flash`). |
+| **`Helium XHigh` (`gemini-helium-xhigh`, AGY Watchtower & Session Gate)** | Replaces `Hydrogen` for all Antigravity-side polling, log/metric checks, and status verification **AND** makes pre-dispatch **`RESUME` vs `FORK` vs `FRESH`** rulings for `codex` CLI & `agy` CLI (`session_gate.py decide` or `@helium` on `swarm`) — explicitly weighing **Historical Context Gain** (retaining code mental models, diff/debate history, and traceback context) against **Cognitive Inertia Risk** (confirmation bias, tunnel vision after failed patches, bloated history, or contaminated zero-context audits). |
 | **`Astra` (`code`, `gpt-6.3-astra` `high`, `default`)** | Write dense, unambiguous engineering briefs: **Goal, Exact Files/Scope, Conda/Env, Constraints (do not touch X, avoid unnecessary defensive boilerplate/fallback wrappers), Exact Acceptance Command** — plus `--context-file` paths to local truth. |
 | **`Terra` (GPT-6.1-terra)** | Give exact launch commands, GPU/VRAM/NaN watch thresholds, expected output JSON paths, and explicit failure-stop rules so runs never hang silently. |
 
@@ -70,7 +70,7 @@ Every model reads local disk truth rather than stale chat paraphrases:
 | **`Carbon`** (`swarm`) | `RESEARCH_STATE.md`, `research/LITERATURE.md`, `research/IDEAS.md`, `research/PROPOSAL.md` |
 | **`Astra`** (`think`) | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md` (or `LITERATURE.md`) |
 | **`Neon High`** (`swarm` reviewer) | `RESEARCH_STATE.md`, `research/PROPOSAL.md`, `research/ASSUMPTIONS.md`, target `src/` or `git diff` |
-| **`Hydrogen Low`** (`swarm` watcher) | `RESEARCH_STATE.md`, target log/metric paths |
+| **`Helium XHigh`** (`swarm` watchtower & session gate) | `RESEARCH_STATE.md`, candidate session metadata (`session_gate.py candidates`), target log/metric paths |
 | **`Astra` (`code`, `high`)** | `--context-file RESEARCH_STATE.md --context-file research/PROPOSAL.md --context-file research/ASSUMPTIONS.md` |
 | **`Terra`** (`exec`) | `--context-file RESEARCH_STATE.md --context-file research/EXPERIMENT_PLAN.md --context-file research/EXPERIMENT_INDEX.md` |
 | **`Astra` Cold Audit** (`audit`) | **Raw paths ONLY** via `--file` (eval scripts, raw metrics JSONs, configs, `EXPERIMENT_INDEX.md`) — **ZERO executor spin** |

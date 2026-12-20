@@ -8,7 +8,7 @@ Use this module whenever judging quality, auditing experiment honesty, deciding 
 
 | Layer | Models | Allowed | Forbidden |
 | :--- | :--- | :--- | :--- |
-| **Execution / Fan-Out** | `Astra (code)`, `Terra`, `Hydrogen-Low` (AGY watcher), Antigravity `research` subagents | Propose candidates, write code, run experiments, collect raw logs, mechanically deduplicate | Self-acquitting a phase as `accepted`, judging own experiment integrity |
+| **Execution / Fan-Out** | `Astra (code)`, `Terra`, `Helium-XHigh` (AGY watchtower & session gate), Antigravity `research` subagents | Propose candidates, write code, run experiments, collect raw logs, adjudicate `RESUME/FORK/FRESH` session reuse, mechanically deduplicate | Self-acquitting a phase as `accepted`, judging own experiment integrity |
 | **Acceptance Jury** | Cold cross-family **`Astra`** (`gpt-6.3-astra`, `high`/`xhigh`, `read-only`), cross-family **`Astra (high)` ↔ `Neon High`** code peer-review (`neon-review.txt`), **OR** deterministic verifiers (`pytest`, `research_state.py check-evidence`) | Render novelty verdicts, review scores, integrity rulings (A–F), result-to-claim verdicts | Mutating the repo during an audit |
 
 **`done` ≠ `accepted`**:
@@ -31,7 +31,7 @@ Iterate `review → fix → verify → re-review` until accepted or `MAX_ROUNDS 
 2. **Stop Condition (BOTH must hold)**:
    - `Score >= 6/10` **AND** `Verdict ∈ {"ready", "almost"}` → call `phase-accept` and stop!
    - Never stop early on high score + `not ready`; never wrap this loop in a cron/timer!
-3. **Fix & Verify**: `Carbon High` turns findings into crisp Task Briefs → `Astra (high)` implements fixes → `Neon High` cross-checks the diff (`scripts/neon-review.txt`, including 「无效防御性代码」) → `Terra` (or `Hydrogen-Low` inside AGY) re-runs verification tests → `Carbon High` logs the round in `research/REVIEWS.md` + `RESEARCH_STATE.md` and runs `research_state.py checkpoint -m "review(round-N): address Astra findings"`.
+3. **Fix & Verify**: `Carbon High` turns findings into crisp Task Briefs → `Helium XHigh` checks whether `Astra (high)` should `RESUME` the coding session or start `FRESH` (if stuck/bloated) → `Astra (high)` implements fixes → `Neon High` cross-checks the diff (`scripts/neon-review.txt`, including 「无效防御性代码」) → `Terra` (or `Helium-XHigh` inside AGY) re-runs verification tests → `Carbon High` logs the round in `research/REVIEWS.md` + `RESEARCH_STATE.md` and runs `research_state.py checkpoint -m "review(round-N): address Astra findings"`.
 4. Resume the **same** `Astra` thread (`codex_node.py resume`) for the next round.
 
 ---

@@ -1,4 +1,4 @@
-# Module 02 — The `Astra (high)` × `Neon-High` Coding Forge & `Terra` / `Hydrogen-Low` Watchtower
+# Module 02 — The `Astra (high)` × `Neon-High` Coding Forge, `Helium-XHigh` Session Gate & `Terra` / `Helium-XHigh` Watchtower
 
 Use this module for **Track B (implementing an idea / building or fixing code)** and **Track C (claim-driven experiment planning, sanity-first auto-debug, and supervised execution)**.
 
@@ -26,6 +26,10 @@ Before writing code for any non-trivial feature or idea, enforce two invariants:
 - **`Neon High` (`gemini-4-neon-high`, dedicated `swarm` reviewer `neon-review`)**: Mandatory independent cross-family code reviewer using [scripts/neon-review.txt](../scripts/neon-review.txt) — checks correctness, regressions, data integrity, test coverage, AND a standalone **「无效防御性代码」 (Unnecessary Defensive Code)** audit.
 - **Anti-Defensive-Code Guardrail**: GPT models tend to over-add redundant `isinstance`/None/bounds checks, unreachable branches, layered `try/except` blocks that swallow errors or return fake-success fallbacks, and speculative compatibility wrappers/flags. `Neon High` MUST explicitly flag every redundant guard with `file:line`, existing upstream guarantee, minimal removal/merge advice, and verification command (while preserving genuine boundary guards for untrusted inputs, permissions, corrupted files, network, and resource cleanup).
 - **Mutual Restraint**: Neither coder self-approves! Every substantial diff written by `Astra (high)` is reviewed by `Neon High`, fixes go back to `Astra (high)`, and `Neon High` re-verifies the revised diff before `Carbon High` signs off and commits.
+- **`Helium XHigh` Session-Continuity Gate (`RESUME` vs `FORK` vs `FRESH`)**: Before invoking `codex` CLI (`codex_node.py`) or `agy` CLI (`session_gate.py agy-exec`) / Swarm workers, have **`Helium XHigh` (`gemini-helium-xhigh` — `@helium` on `swarm` or `session_gate.py decide`)** weigh **Historical Context Gain** against **Cognitive Inertia Risk**:
+  - **`RESUME`** (`codex_node.py resume <alias>` / `session_gate.py agy-exec --session <alias>` / existing `@neon-review`): Use for iterative review-fix-reverify loops on the same rung, multi-step root-cause debugging on the same failure, or Round 2/3 of the same debate.
+  - **`FORK`** (`codex_node.py fork <alias>` / `swarm add ... fork:"<member>"`): Use when branching an alternative implementation or hypothesis from shared setup without anchoring the parent session.
+  - **`FRESH`** (`codex_node.py run` / fresh `session_gate.py agy-exec --name <alias>` / fresh `swarm add`): Use for every cold audit (`audit`), Clean Reimplement after 2 failed debug patches (breaks tunnel vision!), bloated sessions (`> 6–8` turns), or transitioning to a new unrelated rung/module.
 
 ### Three Operating Patterns (Chosen by `Carbon High`)
 
@@ -68,8 +72,8 @@ If a run crashes:
   3. **Clean Reimplement 1 & 2**: If 2 patches fail on the same bug, stop layering band-aids — delete ONLY the broken newly-generated script/scaffolding and reimplement cleanly from `PROPOSAL.md` + `EXPERIMENT_PLAN.md`. **Never delete user source code, data, `research/*.md`, or prior results.**
   4. **Exhausted / Identical Failure**: Stop and escalate to the user — 2 identical clean failures usually indicate a plan, data, or environment flaw.
 
-### 3. Supervised Execution & Monitoring (`Terra` — `gpt-6.1-terra`)
-Delegate long training runs, evals, and multi-seed queues to **`Terra`** via `codex_node.py run --role exec`:
+### 3. Supervised Execution & Monitoring (`Terra` — `gpt-6.1-terra` + `Helium XHigh` — `gemini-helium-xhigh`)
+Delegate long training runs, evals, and multi-seed queues to **`Terra`** via `codex_node.py run --role exec` (and use **`Helium XHigh`** via `@helium` on `swarm` or `session_gate.py` for Antigravity-side watching, log checks, and session-continuity gating):
 - Effort allocation: `low` (quick checks/logs/metrics), `medium` (single runs/test suites), `high`+ (multi-stage queues, OOM-aware retries, complex recovery).
 - Run asynchronously with `NotificationTimeoutSeconds` (`600`–`1800`) — **never poll in a loop**.
 - `Terra`'s checklist on every watched run:
