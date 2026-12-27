@@ -1,8 +1,8 @@
 {
   "name": "starforge",
   "displayName": "StarForge",
-  "version": "2.6.0",
-  "description": "Tri-family research & engineering forge uniting Gemini (Carbon High main conductor/chronicler/plain-language reporter, Neon High dedicated anti-defensive code reviewer, Neon-XHigh & Carbon thinkers, Helium XHigh AGY watchtower & session-continuity gate), Claude Opus 5.5 (ideation, plan locking & twice-daily reviews), and Codex/GPT (Astra xhigh non-fast thinker & read-only cold auditor, Astra high non-fast primary coder/debugger, Terra runtime supervisor) with Helium-gated Codex/AGY session reuse, Markdown shared memory, plain-language executive digests, and safe Git checkpoints.",
+  "version": "2.7.0",
+  "description": "Tri-family research & engineering forge uniting Gemini (Carbon High main conductor/chronicler/Zhuang-Liu-Lab-style reporter, Neon High dedicated anti-defensive code reviewer, Neon-XHigh & Carbon thinkers, Helium XHigh AGY watchtower & session-continuity gate), Claude Opus 5.5 (ideation, plan locking & twice-daily reviews), and Codex/GPT (Astra xhigh non-fast thinker, mandatory post-experiment anti-optimism verifier & read-only cold auditor, Astra high non-fast primary coder/debugger, Terra runtime supervisor) with Helium-gated Codex/AGY session continuity, Zhuang Liu Lab writing-guide standards, Markdown shared memory, and safe Git checkpoints.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "用 StarForge（Carbon High 主控）启动四强三轮思想对撞（Neon-XHigh × Carbon × Opus 5.5 × Astra xhigh 非 Fast），定案后交给 Astra 6.3 high 编写代码并由 Neon High 独立复核（含无效防御性代码检查）",

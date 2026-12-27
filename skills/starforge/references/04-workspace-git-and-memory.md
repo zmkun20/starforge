@@ -88,3 +88,12 @@ Every model reads local disk truth rather than stale chat paraphrases:
   - `exp(<run_id>): log verified metrics, evidence check, and findings`
   - `review(round-N): address cross-family audit findings`
 - **Built-in Safety Guards**: `research_state.py checkpoint` refuses files `> 5MB` or weight/archive/media extensions (`.pt`, `.pth`, `.ckpt`, `.safetensors`, `.bin`, `.h5`, `.npy`, `.npz`, `.parquet`, `.tar`, `.gz`, `.zip`, `.mp4`), stages only clean scoped files, and never runs `git push --force`, `git reset --hard`, or `git commit --amend` unasked.
+
+---
+
+## 6. Chat Updates, Daily Reports & Weekly Digests (`references/05-zlab-writing-guide.md`)
+
+All user-facing chat explanations, daily morning/evening briefings, weekly digests, and Markdown summaries MUST follow **`references/05-zlab-writing-guide.md`** (adapted from [zlab-princeton-internal/writing-guide](https://github.com/zlab-princeton-internal/writing-guide)):
+1. **Verify first via Codex CLI (`Module 03`)**: Never publish unverified or optimistically spun experiment numbers; incorporate Codex's post-experiment caveats and failure modes directly.
+2. **Clarity & structure (`G.1`, `G.2`, `S.1`, `G.4`)**: Open with a 2–3 sentence core takeaway, write for the reader with zero unexplained jargon, spell out acronyms on first use (`L.9`), keep one main point per short paragraph, and tie every reported number to the decision or hypothesis.
+3. **Restraint & honesty (`G.5`, `S.6`, `S.7`, `L.1`, `L.2`, `L.4`, `L.6`, `F.2`, `F.3`, `F.6`)**: Report failure cases, sample-size limits, and unfinished checks plainly; use 1-decimal percentage precision (`34.4%`); cut filler words; ban hype/self-praise words (`novel`/`great`/`critical`/`重大突破`/`坐实`/`彻底`) and AI clichés; avoid em-dashes (`——`/`---`); use bold sparingly (never bold full sentences).

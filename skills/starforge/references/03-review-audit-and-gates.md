@@ -36,9 +36,36 @@ Iterate `review → fix → verify → re-review` until accepted or `MAX_ROUNDS 
 
 ---
 
-## 2. Cold Experiment Integrity Audit (Anti-Fraud Checks A–F)
+## 2. Mandatory Post-Experiment Codex CLI Anti-Optimism Verification Gate (Every Result!)
 
-Run after experiments finish and **before** accepting headline metrics.
+Gemini (`Carbon High`) naturally exhibits optimism bias when interpreting fresh numbers. Therefore, **after EVERY completed experiment result** (training + eval, ablation, benchmark run, or diagnostic probe) and **BEFORE** declaring a gate passed, updating headline claims, or writing a milestone/weekly report, StarForge **MUST** run a Codex CLI (`gpt-6.3-astra`, non-fast `service_tier="default"`) verification pass while preserving the **`Helium XHigh` Session-Continuity Gate (`RESUME` vs `FORK` vs `FRESH`)**:
+
+### Routing Rule (Preserving `Helium XHigh` Session Continuity)
+1. **Raw-Receipt & Anti-Overclaim Verification (Mandatory `FRESH`, Read-Only)**:
+   - Run `session_gate.py decide --backend codex --role audit --cwd <project> --task "Verify completed run <run_id>"` (which deterministically enforces **`FRESH`** without loading prior history) and invoke:
+     ```bash
+     python3 "$CODEX_NODE" audit --effort xhigh --service-tier default --ephemeral \
+       --cwd /path/to/project \
+       --file outputs/<run>/summary.json --file outputs/<run>/episodes.jsonl \
+       --file scripts/eval.py --file RESEARCH_STATE.md <<'EOF'
+     Verify raw numbers, denominator/sample size, statistical significance, confounds, and failure modes. Flag any overclaim, missing receipt, or hidden bug with file:line evidence. Return PASS / WARN / FAIL.
+     EOF
+     ```
+   - Pass **raw file paths ONLY** (`--file`) — **NEVER** inject Gemini's optimistic summary or interpretation!
+2. **Multi-Wave Cross-Experiment Critique & Next-Step Diagnosis (`Helium XHigh` Gates `RESUME` vs `FORK` vs `FRESH`)**:
+   - When comparing a new result against prior waves in an ongoing campaign or diagnosing *why* a run succeeded/failed (`codex_node.py --role think`), consult **`Helium XHigh` (`session_gate.py decide --backend codex --role think` or `@helium` on `swarm`)** before dispatching:
+     - **`RESUME <alias>`**: Keeps Codex's existing skeptical mental model of earlier waves, configs, and failure patterns so cross-wave comparisons are sharper.
+     - **`FORK <alias>`**: Branches a fresh hypothesis or alternative causal explanation without anchoring the parent verifier thread.
+     - **`FRESH`**: Resets whenever history is bloated (`> 6–8` turns), framing shifted, or confirmation bias risk is high.
+3. **Reporting Gate (`done` ≠ `accepted`)**:
+   - Gemini may report raw execution completion only AFTER Codex's verification finishes, and MUST present Codex's exact caveats, sample-size limits, failure cases, and any `WARN`/`FAIL` findings plainly in **Zhuang Liu Lab style (`references/05-zlab-writing-guide.md`)**.
+   - On `FAIL`: block gate progression and route fixes through `Astra (high)` + `Neon High` review before re-running.
+
+---
+
+## 3. Cold Experiment Integrity Audit (Anti-Fraud Checks A–F)
+
+Run at every major milestone, daily `19:30 BJT` scheduled check, and **before** accepting headline metrics.
 
 1. **`Carbon High` collects ONLY raw file paths** (eval scripts, result JSON/CSVs, configs, `research/EXPERIMENT_INDEX.md`, `research/FINDINGS.md`). **NEVER summarize, spin, or interpret the files for the auditor.**
 2. Invoke `codex_node.py audit --effort xhigh --cwd <project> --file <p1> --file <p2> ...` (`gpt-6.3-astra`, `read-only`) with Checks **A–F**:
@@ -52,7 +79,7 @@ Run after experiments finish and **before** accepting headline metrics.
 
 ---
 
-## 3. Deterministic Evidence Pre-Check + Result-to-Claim Gate
+## 4. Deterministic Evidence Pre-Check + Result-to-Claim Gate
 
 ### Step 1: Zero-LLM Deterministic Pre-Check
 Write `research/claims_check.json` (`[{"id", "value", "source"}, ...]`) and run:
@@ -74,7 +101,7 @@ Pass ONLY claims that cleared Step 1 + raw deltas + baseline provenance + caveat
 
 ---
 
-## 4. Dual-Perspective Ablation Planner (`Astra` Leads + `Carbon` Diagnostics)
+## 5. Dual-Perspective Ablation Planner (`Astra` Leads + `Carbon` Diagnostics)
 
 1. **`Astra` (`think`, `xhigh`) designs the core ablation list cold** from `PROPOSAL.md` + `EXPERIMENT_INDEX.md` (unfiltered by executor):
    - Priority: (1) Component removal/replacement → (2) Simpler design-choice comparisons → (3) Critical hyperparameter sensitivity.

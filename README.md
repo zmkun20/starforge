@@ -13,8 +13,10 @@ A compact, self-contained, zero-dependency Antigravity plugin & skill (`starforg
 | **Coding Forge (GPT-Astra `high` Non-Fast × Neon High Anti-Defensive Review)** | **GPT `Astra`** (`gpt-6.3-astra`) × **Gemini `Neon`** (`gemini-4-neon-high`) | `Astra` **`high` non-fast (`default`)** × `Neon` `High` | `Astra high` primary coding/debugging/refactoring + mandatory **`Neon High`** independent diff verification with dedicated **「无效防御性代码」** check (`scripts/neon-review.txt`) |
 | **Watchtower & Session-Continuity Gate** | **GPT `Terra`** (`gpt-6.1-terra`) + **Gemini `Helium XHigh`** (`gemini-helium-xhigh`) | `Terra` Fast `priority` (`Low`/`Med`/`High`) + **`Helium XHigh`** | `Terra` supervises training/eval queues, GPU/VRAM/NaN checks, raw metric collection; **`Helium XHigh`** replaces `Hydrogen` for AGY-side watching **AND** gates `codex` CLI / `agy` CLI session reuse (`RESUME` vs `FORK` vs `FRESH`, balancing context gain against cognitive inertia) |
 
-## Key Updates (v2.6.0)
+## Key Updates (v2.7.0)
 
+- **Mandatory Post-Experiment Codex CLI Anti-Optimism Verification Gate (Preserving `Helium XHigh` Session Continuity)**: After every completed experiment result and before Gemini reports conclusions or passes a gate, StarForge invokes `codex` CLI (`Astra 6.3`, non-fast `service_tier="default"`) to verify raw JSON/JSONL receipts, sample sizes, confounds, and failure modes — curbing Gemini's optimism bias. Raw-receipt audits run strictly `FRESH` (`codex_node.py audit --ephemeral`, read-only), while ongoing multi-wave diagnostic/critique threads continue to route through the **`Helium XHigh` Session-Continuity Gate (`session_gate.py decide`)** deciding `RESUME` vs `FORK` vs `FRESH`.
+- **Zhuang Liu Lab Writing & Reporting Guide Integrated (`references/05-zlab-writing-guide.md`)**: Bundled [zlab-princeton-internal/writing-guide](https://github.com/zlab-princeton-internal/writing-guide) directly into StarForge and enforced across all chat explanations, daily reports, weekly digests, and Markdown notes (write for the reader, 2–3 sentence core takeaway first, one main point per short paragraph, spell out acronyms on first use, show failure cases & limitations, 1-decimal percentages, zero hype/AI clichés, avoid em-dashes, sparse bold).
 - **`Helium XHigh` (`gemini-helium-xhigh`) Watchtower & Session-Continuity Gate (`scripts/session_gate.py`)**: Replaced `Hydrogen` across all AGY-side supervision duties with **`Gemini Helium` (`XHigh`, `gemini-helium-xhigh`)**, and added a pre-dispatch **Session-Continuity Gate** (`@helium` on `swarm` or `session_gate.py decide` + stateful `session_gate.py agy-exec`) so `codex` CLI and `agy` CLI no longer blindly open fresh conversations on every call (losing valuable multi-turn context) nor blindly resume stale threads when history creates cognitive inertia / confirmation bias.
 - **Carbon High Main Conductor & Plain-Language Reporting**: Main conversation conductor, chronicler, and prompt architect runs on **`Gemini Carbon` (`High`, `gemini-4-carbon-high`)**, enforcing plain, jargon-free everyday Chinese reporting while keeping **`Neon High` (`gemini-4-neon-high`)** as the dedicated independent anti-defensive code reviewer (`scripts/neon-review.txt`) for `Astra 6.3 high`.
 - **Astra-6.3-High Coder × Neon High Anti-Defensive Review**: `code` role defaults to **`gpt-6.3-astra` (`high`, standard non-fast `service_tier="default"`)**, paired with mandatory **`Neon High`** independent diff review (`scripts/neon-review.txt`) featuring a dedicated **「无效防御性代码」** checklist.
@@ -37,7 +39,8 @@ codex-collab/ (shareable as starforge/)
     │   ├── 01-ideation-and-battle.md
     │   ├── 02-coding-forge-and-experiments.md
     │   ├── 03-review-audit-and-gates.md
-    │   └── 04-workspace-git-and-memory.md
+    │   ├── 04-workspace-git-and-memory.md
+    │   └── 05-zlab-writing-guide.md
     └── scripts/
         ├── codex_node.py
         ├── session_gate.py
